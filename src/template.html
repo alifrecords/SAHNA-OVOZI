@@ -133,6 +133,44 @@ kbd.nk{font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;margin-left:8px;p
 .lrow .nm{flex:1;min-width:0;font-size:13px;font-weight:600}
 .lrow .nm small{display:block;font-weight:500;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lrow .btn{height:36px;padding:0 10px;font-size:12px}
+/* Online SFX Bank — kutubxona ichidagi yorliq (CapCut uslubida) */
+#lib.wide{width:min(780px,100%)}
+.libtabs{display:flex;gap:6px;padding:10px 16px 0;border-bottom:1px solid var(--line)}
+.libtabs button{height:36px;padding:0 14px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:var(--bg);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.libtabs button.on{background:#173B37;color:var(--teal);border-color:#2F6B5F}
+.libtabs .nw{font-size:9px;font-weight:800;letter-spacing:.08em;background:var(--teal);color:#0E0F12;border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:2px}
+#sxBody{flex:1;min-height:0;padding:0!important;display:flex!important;flex-direction:row!important;gap:0!important;overflow:hidden!important}
+#lib .bd[hidden]{display:none!important}
+.sxnav{width:170px;flex-shrink:0;border-right:1px solid var(--line);padding:10px 8px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.sxnav button{min-height:34px;border:none;border-radius:8px;background:transparent;color:#C4C8CF;text-align:left;padding:0 12px;font-size:13px;font-weight:500;cursor:pointer}
+.sxnav button:hover{background:#1D2026}
+.sxnav button.on{background:#173B37;color:var(--teal);font-weight:700}
+.sxmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.sxtop{padding:12px 14px 8px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.sxsearch{display:flex;gap:8px}
+.sxsearch label{flex:1;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line2)}
+.sxsearch input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--text);font-size:14px;font-family:inherit}
+.sxchips{display:flex;gap:6px;flex-wrap:wrap}
+.sxchips button{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:#B4B9C2;font-size:12px;cursor:pointer}
+.sxchips button.on{background:#173B37;border-color:#2F6B5F;color:var(--teal)}
+.sxlist{flex:1;overflow:auto;padding:10px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.sxrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:#121418;border:1px solid var(--line)}
+.sxrow.on{background:#13201F;border-color:#2F6B5F}
+.sxrow .nm{flex:1;min-width:0;font-size:13px;font-weight:600}
+.sxrow .nm small{display:block;font-weight:500;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sxrow .nm b{font-weight:700;font-size:10px;padding:1px 5px;border-radius:4px;background:#22303A;color:#9CC3E6;margin-left:4px}
+.sxrow .nm b.cc0{background:#1F3A2C;color:#7FD6A4}
+.sxic{width:42px;height:42px;flex-shrink:0;border-radius:10px;border:none;background:#22252C;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+.sxrow.on .sxic{color:var(--teal)}
+.sxfav,.sxadd{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:none;background:transparent;color:#C4C8CF;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+.sxfav.on{color:var(--amber)}
+.sxadd{background:#22252C;font-weight:700;font-size:18px}
+.sxadd.done{background:var(--teal);color:#0E0F12}
+.sxto{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-left:52px}
+.sxto .btn{height:30px;padding:0 10px;font-size:12px}
+.sxto .grip{font-size:12px;color:var(--teal);cursor:grab}
+.sxmsg{padding:24px 10px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.sxfoot{padding:8px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.45}
 .warn{font-size:12px;color:#FFD9A0;background:#2A2113;border:1px solid #5A4520;border-radius:8px;padding:8px 10px;line-height:1.45}
 
 #toast{z-index:200;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22252B;border:1px solid var(--line2);border-radius:10px;padding:12px 16px;font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
@@ -718,7 +756,9 @@ body.dnd-asset .pads{outline:2px dashed rgba(79,195,181,.45);outline-offset:6px;
     <div><h2 style="font-size:20px">Ovozlar kutubxonasi</h2><span class="muted" style="font-size:12px">Har bir ovozni o'z faylingiz bilan almashtiring (WAV, MP3, OGG, M4A)</span></div>
     <button class="x" id="libClose" type="button" aria-label="Kutubxonani yopish"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
   </div>
+  <div class="libtabs" role="tablist" aria-label="Kutubxona bo'limlari"><button type="button" role="tab" class="on" data-libtab="mine" aria-selected="true">Mening ovozlarim</button><button type="button" role="tab" data-libtab="online" aria-selected="false">Online SFX Bank<span class="nw">YANGI</span></button></div>
   <div class="bd" id="libBody"></div>
+  <div class="bd" id="sxBody" hidden></div>
 </aside>
 
 <div id="gate">
@@ -3091,7 +3131,7 @@ function zoomMenu(){openModal('Masshtab','<div class="zgrid">'+ZOOMS.map(z=>'<bu
 try{const z=+localStorage.getItem('sahnaOvozi.zoom');if(z)setZoom(z,true);}catch(e){}
 
 function go(){if(next>=show.cues.length){toast('Cue ro\'yxati tugadi. Boshidan boshlash uchun Q1 ni tanlang.');return;}fireCue(next);}
-function panic(){voices.forEach(v=>{v.panicCut=true;});vpFlush(.1);if(dub.verbIns){dub.verbIns.kill(.1);const q=dub.verbIns.p;setTimeout(()=>{try{dub.verbIns.release();dub.verbIns.set(q);}catch(e){}},180);}pausedPads.clear();if(ctx&&voices.length)logEvent('HAMMASINI TO\'XTATISH');voices.slice().forEach(v=>stopVoice(v,.12));scene=null;renderScene();toast('Hamma ovoz to\'xtatildi');}
+function panic(){try{sxStop();}catch(_){}voices.forEach(v=>{v.panicCut=true;});vpFlush(.1);if(dub.verbIns){dub.verbIns.kill(.1);const q=dub.verbIns.p;setTimeout(()=>{try{dub.verbIns.release();dub.verbIns.set(q);}catch(e){}},180);}pausedPads.clear();if(ctx&&voices.length)logEvent('HAMMASINI TO\'XTATISH');voices.slice().forEach(v=>stopVoice(v,.12));scene=null;renderScene();toast('Hamma ovoz to\'xtatildi');}
 /* ---------- 💡 CUE-LINK: Sahna Nuri (chiroq) bilan bog'lash ----------
    Cue GO bo'lganda unga biriktirilgan Sahna Nuri cue'si yonadi (c.lt = Nuri cue raqami yoki nomi, BO = blackout; c.ltd = kechikish ms).
    Lokal: o'rnatilgan dastur 127.0.0.1:47810 orqali (internetsiz). Online: 6 belgili xona kodi → sahna-nuri.pages.dev/api/link */
@@ -3490,6 +3530,129 @@ function renderLib(){
  ['user','sfx','atmos','music','dub'].forEach(k=>{h+='<div class="lgroup"><h3>'+GROUP_N[k]+'</h3>'+(g[k].length?g[k].map(row).join(''):'<p class="hint">Hali fayl yo\'q.</p>')+'</div>';});
  $('#libBody').innerHTML=h;
 }
+/* ---------- Online SFX Bank — Ovozlar kutubxonasi ichidagi yorliq (CapCut uslubida) ----------
+   Mavjud mexanizmlarga tegmaydi: «+» bosilgan ovoz oddiy foydalanuvchi fayli sifatida addUserAsset() orqali
+   kutubxonaga (va Hujjatlar ichidagi bazaga) yoziladi; keyin u oddiy sample kabi SFX tugmaga / cue'ga sudraladi.
+   Server: functions/api/sfx.js (Freesound / Openverse, faqat CC0 va CC BY — spektaklda ishlatish mumkin). */
+const SX_CATS=[['trend','Trend'],['fav','★ Sevimlilar'],['sahna','Sahna / Teatr'],['atmosfera','Atmosfera'],['qadam','Qadam tovushlari'],['eshik','Eshik va mebel'],['qurol','Qurol / Portlash'],['zarba','Zarba'],['tabiat','Tabiat, ob-havo'],['olomon','Olomon / Odamlar'],['hayvon','Hayvonlar'],['texnika','Texnika / Mashina'],['kulgili','Kulgili'],['swoosh','Swoosh / O\'tish'],['asmr','ASMR'],['kino','Kino / Trailer']];
+const SX_DUR=[['all','Barchasi'],['s','0–3 s'],['m','3–30 s'],['l','30 s+ (atmosfera)']];
+const SX_UZ={eshik:'door',qadam:'footsteps',qadamlar:'footsteps',"yomg'ir":'rain',momaqaldiroq:'thunder',chaqmoq:'thunder lightning',shamol:'wind',olomon:'crowd',qarsak:'applause',"qo'ng'iroq":'bell',soat:'clock',it:'dog',mushuk:'cat',ot:'horse',qush:'birds',qushlar:'birds',suv:'water',daryo:'river',dengiz:'sea waves',olov:'fire',"o't":'fire',portlash:'explosion',"o'q":'gunshot',miltiq:'rifle',qilich:'sword',yurak:'heartbeat',mashina:'car',poyezd:'train',samolyot:'airplane',telefon:'phone ring',kulgi:'laugh',"yig'i":'crying',"qichqiriq":'scream',shisha:'glass break',oyna:'window',taqillatish:'knock',zanjir:'chains',qamoqxona:'prison',kalit:'keys',tun:'night',"o'rmon":'forest',shahar:'city',bozor:'market',jang:'battle',baraban:'drum',nafas:'breath',"bo'ron":'storm',"to'lqin":'waves',sirena:'siren',kema:'ship',zal:'hall',sahna:'stage',arra:'saw',"bolg'a":'hammer',temir:'metal',"yog'och":'wood',qor:'snow',muz:'ice',chivin:'mosquito',ari:'bee'};
+const SX={tab:'mine',cat:'trend',q:'',dur:'all',page:1,items:[],more:false,busy:false,err:'',via:'',map:{},ab:{},pv:null,pvId:null,loading:{},seq:0,st:null};
+function sxStore(v){try{if(v===undefined){if(!SX.st)SX.st=JSON.parse(localStorage.getItem('so_sxbank')||'{}');SX.st.fav=SX.st.fav||{};SX.st.dl=SX.st.dl||{};return SX.st;}localStorage.setItem('so_sxbank',JSON.stringify(SX.st));}catch(_){SX.st=SX.st||{fav:{},dl:{}};}return SX.st;}
+const SX_API=()=>((/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev')+'/api/sfx';
+function sxQuery(s){return String(s||'').toLowerCase().replace(/[ʻʼ’‘`]/g,"'").split(/\s+/).filter(Boolean).map(w=>SX_UZ[w]!=null&&SX_UZ[w]!==''?SX_UZ[w]:w).join(' ');}
+const sxFmt=d=>{d=+d||0;const m=Math.floor(d/60),s=Math.round(d%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');};
+function sxAsset(it){const a=sxStore().dl[it.id];return a&&META[a]?a:null;}
+function sxTab(t){
+ SX.tab=t;const on=t==='online';
+ document.querySelectorAll('[data-libtab]').forEach(b=>{const s=b.dataset.libtab===t;b.classList.toggle('on',s);b.setAttribute('aria-selected',s);});
+ $('#libBody').hidden=on;$('#sxBody').hidden=!on;$('#lib').classList.toggle('wide',on);
+ if(on){sxBuild();if(!SX.items.length&&!SX.busy&&SX.cat!=='fav')sxLoad(true);else sxList();setTimeout(()=>{const i=$('#sxQ');if(i)i.focus();},60);}
+ else sxStop();
+}
+function sxBuild(){
+ const el=$('#sxBody');if(el.dataset.built)return;el.dataset.built='1';
+ el.innerHTML='<nav class="sxnav" id="sxCats" aria-label="SFX kategoriyalari"></nav>'+
+  '<div class="sxmain"><div class="sxtop"><form class="sxsearch" id="sxForm"><label><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8F99" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sxQ" type="search" autocomplete="off" placeholder="Qidirish: eshik, momaqaldiroq, olomon, door…" aria-label="Ovoz effekti qidirish"></label><button type="submit" class="btn primary">Qidirish</button></form>'+
+  '<div class="sxchips" id="sxDur" role="group" aria-label="Davomiyligi"></div></div>'+
+  '<div class="sxlist" id="sxList" aria-live="polite"></div>'+
+  '<div class="sxfoot">▶ tinglash: quloqchin (monitor) yoqilgan bo\'lsa — faqat quloqchinda. «+» — ovoz kutubxonaga va Hujjatlar ichidagi bazaga saqlanadi, keyin internetsiz ham ishlaydi. Faqat CC0 / CC BY litsenziyali ovozlar (spektaklda ishlatish mumkin; CC BY — muallif nomi ovoz nomida saqlanadi).</div></div>';
+ $('#sxForm').addEventListener('submit',e=>{e.preventDefault();SX.q=$('#sxQ').value.trim();if(SX.q&&SX.cat==='fav')SX.cat='trend';sxLoad(true);});
+ sxNav();
+}
+function sxNav(){
+ $('#sxCats').innerHTML=SX_CATS.map(([k,n])=>'<button type="button" data-sxc="'+k+'" class="'+(k===SX.cat&&!SX.q?'on':'')+'" aria-pressed="'+(k===SX.cat&&!SX.q)+'">'+esc(n)+'</button>').join('');
+ $('#sxDur').innerHTML=SX_DUR.map(([k,n])=>'<button type="button" data-sxd="'+k+'" class="'+(k===SX.dur?'on':'')+'" aria-pressed="'+(k===SX.dur)+'">'+n+'</button>').join('');
+}
+async function sxLoad(reset){
+ if(reset){SX.page=1;SX.items=[];SX.more=false;}
+ SX.err='';sxNav();
+ if(SX.cat==='fav'&&!SX.q){SX.items=Object.values(sxStore().fav);SX.items.forEach(it=>SX.map[it.id]=it);SX.more=false;sxList();return;}
+ const my=++SX.seq;SX.busy=true;sxList();
+ try{
+  const u=SX_API()+'?'+(SX.q?'q='+encodeURIComponent(sxQuery(SX.q)):'cat='+encodeURIComponent(SX.cat))+'&page='+SX.page;
+  const r=await fetch(u);const j=await r.json().catch(()=>({}));
+  if(my!==SX.seq)return;
+  if(!r.ok||j.error)throw new Error(j.msg||('Server javobi: '+r.status));
+  (j.items||[]).forEach(it=>{SX.map[it.id]=it;if(!SX.items.some(x=>x.id===it.id))SX.items.push(it);});
+  SX.more=!!j.more;SX.via=j.via||'';
+ }catch(e){if(my!==SX.seq)return;SX.err=(navigator.onLine===false?'Internet yo\'q — online bank ishlamaydi. Kutubxonaga saqlangan ovozlar ishlayveradi.':String(e.message||e));}
+ SX.busy=false;sxList();
+}
+function sxDurOk(it){const d=+it.dur||0;return SX.dur==='all'||(SX.dur==='s'&&d<=3)||(SX.dur==='m'&&d>3&&d<=30)||(SX.dur==='l'&&d>30);}
+function sxList(){
+ const el=$('#sxList');if(!el)return;const st=sxStore();
+ const title=SX.q?'«'+esc(SX.q)+'» bo\'yicha':esc((SX_CATS.find(c=>c[0]===SX.cat)||['',''])[1]);
+ const L=SX.items.filter(sxDurOk);
+ let h='<div style="font-size:15px;font-weight:700;padding:2px 2px 4px">'+title+'</div>';
+ h+=L.map(it=>{
+  const a=sxAsset(it),pl=SX.pvId===it.id,ld=SX.loading[it.id],fav=!!st.fav[it.id];
+  const padK=KEYS[selPad]?KEYS[selPad][1]:'';const cu=show.cues[next];
+  return '<div class="sxrow'+(pl?' on':'')+'"'+(a?' draggable="true" data-dasset="'+a+'" title="Sudrab SFX tugmasi yoki cue ustiga tashlang"':'')+'>'+
+   '<button type="button" class="sxic" data-sxp="'+esc(it.id)+'" aria-label="'+(pl?'To\'xtatish':'Tinglash')+': '+esc(it.title)+'">'+(ld==='p'?'…':pl?'▮▮':'▶')+'</button>'+
+   '<span class="nm">'+esc(it.title||'(nomsiz)')+'<b class="'+(it.lic==='CC0'?'cc0':'')+'">'+esc(it.lic)+'</b><small>'+esc(it.src)+(it.author?' · '+esc(it.author):'')+' · '+sxFmt(it.dur)+'</small></span>'+
+   '<button type="button" class="sxfav'+(fav?' on':'')+'" data-sxf="'+esc(it.id)+'" aria-label="Sevimlilarga" aria-pressed="'+fav+'">'+(fav?'★':'☆')+'</button>'+
+   '<button type="button" class="sxadd'+(a?' done':'')+'" data-sxa="'+esc(it.id)+'" aria-label="'+(a?'Kutubxonada bor':'Kutubxonaga qo\'shish')+': '+esc(it.title)+'">'+(ld==='a'?'…':a?'✓':'+')+'</button>'+
+   (a?'<div class="sxto"><span class="grip" aria-hidden="true">⠿ sudrab tashlang</span><button type="button" class="btn" data-sxpad="'+esc(it.id)+'">→ SFX tugma '+esc(padK)+'</button>'+(cu&&cu.type!=='atmos'?'<button type="button" class="btn" data-sxcue="'+esc(it.id)+'">→ Q'+(next+1)+' · '+esc(cu.name||'')+'</button>':'')+'</div>':'')+
+  '</div>';}).join('');
+ if(SX.busy)h+='<div class="sxmsg">Yuklanmoqda…</div>';
+ else if(SX.err)h+='<div class="sxmsg">'+esc(SX.err)+'<br><button type="button" class="btn" data-sxretry="1" style="margin-top:10px">Qayta urinish</button></div>';
+ else if(!L.length)h+='<div class="sxmsg">'+(SX.cat==='fav'&&!SX.q?'Sevimlilar hali yo\'q — ☆ belgisini bosing.':'Hech narsa topilmadi. Boshqa so\'z bilan qidiring (o\'zbekcha yoki inglizcha).')+'</div>';
+ if(SX.more&&!SX.busy&&!SX.err)h+='<button type="button" class="btn" data-sxmore="1" style="align-self:center">Yana ko\'rsatish</button>';
+ el.innerHTML=h;
+}
+async function sxBytes(it){
+ if(SX.ab[it.id])return SX.ab[it.id];
+ const r=await fetch(SX_API()+'?get='+encodeURIComponent(it.audio));
+ if(!r.ok){let m='';try{m=(await r.json()).msg;}catch(_){}throw new Error(m||('Yuklab bo\'lmadi ('+r.status+')'));}
+ const o={ab:await r.arrayBuffer(),type:r.headers.get('content-type')||'audio/mpeg'};
+ const ks=Object.keys(SX.ab);if(ks.length>12)delete SX.ab[ks[0]];
+ return SX.ab[it.id]=o;
+}
+function sxStop(){const p=SX.pv;SX.pv=null;const was=SX.pvId;SX.pvId=null;if(p){try{const t=ctx.currentTime;p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(p.g.gain.value,t);p.g.gain.linearRampToValueAtTime(0,t+.06);p.src.stop(t+.08);}catch(_){}}if(was)sxList();}
+async function sxPlay(it){
+ if(SX.pvId===it.id){sxStop();return;}
+ if(!ctx){toast('Avval ovozni yoqing');return;}
+ sxStop();SX.loading[it.id]='p';sxList();
+ try{
+  const o=await sxBytes(it);const buf=await decode(o.ab.slice(0));
+  delete SX.loading[it.id];if(SX.tab!=='online'){sxList();return;}
+  const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buf;g.gain.value=1;src.connect(g);g.connect(monOn()?mon.bus:buses.sfx.input);
+  src.onended=()=>{if(SX.pv&&SX.pv.src===src){SX.pv=null;SX.pvId=null;sxList();}};
+  src.start();SX.pv={src,g};SX.pvId=it.id;
+ }catch(e){delete SX.loading[it.id];toast('Tinglab bo\'lmadi: '+(e.message||e));}
+ sxList();
+}
+async function sxAdd(it){
+ const have=sxAsset(it);if(have){toast('Kutubxonada bor: '+titleOf(have)+' — sudrab SFX tugma yoki cue ustiga tashlang');return have;}
+ if(!ctx){toast('Avval ovozni yoqing');return null;}
+ if(SX.loading[it.id])return null;
+ SX.loading[it.id]='a';sxList();
+ try{
+  const o=await sxBytes(it);
+  const ext=/ogg/.test(o.type)?'ogg':/wav/.test(o.type)?'wav':'mp3';
+  const base=String(it.title||'sfx').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,60)||'sfx';
+  const t=(it.title||'SFX')+(it.lic!=='CC0'&&it.author?' — '+it.author:'');
+  const id=await addUserAsset(new File([o.ab],base+'.'+ext,{type:o.type}),t,null,true);
+  delete SX.loading[it.id];
+  if(id){const st=sxStore();st.dl[it.id]=id;sxStore(st);renderLib();toast('Kutubxonaga qo\'shildi: '+t+' ('+fmt(META[id].dur)+')');logEvent('Online SFX Bank: '+t+' · '+it.src+' · '+it.lic+(it.page?' · '+it.page:''));}
+  sxList();return id;
+ }catch(e){delete SX.loading[it.id];sxList();toast('Yuklab bo\'lmadi: '+(e.message||e));return null;}
+}
+$('#lib').addEventListener('click',async e=>{
+ const tb=e.target.closest('[data-libtab]');if(tb){sxTab(tb.dataset.libtab);return;}
+ const b=e.target.closest('#sxBody button');if(!b)return;const d=b.dataset;
+ if(d.sxc){SX.cat=d.sxc;SX.q='';const q=$('#sxQ');if(q)q.value='';sxLoad(true);}
+ else if(d.sxd){SX.dur=d.sxd;sxNav();sxList();}
+ else if(d.sxmore){SX.page++;sxLoad(false);}
+ else if(d.sxretry)sxLoad(SX.page===1);
+ else if(d.sxp&&SX.map[d.sxp])sxPlay(SX.map[d.sxp]);
+ else if(d.sxf&&SX.map[d.sxf]){const st=sxStore(),it=SX.map[d.sxf];if(st.fav[it.id])delete st.fav[it.id];else st.fav[it.id]=it;sxStore(st);if(SX.cat==='fav'&&!SX.q)SX.items=Object.values(st.fav);sxList();}
+ else if(d.sxa&&SX.map[d.sxa])sxAdd(SX.map[d.sxa]);
+ else if(d.sxpad&&SX.map[d.sxpad]){const id=await sxAdd(SX.map[d.sxpad]);if(!id)return;if(sfxLocked()){lockToast();return;}setPadAsset(selPad,id,true);selectPad(selPad);toast('SFX '+KEYS[selPad][1]+' ← '+titleOf(id));logEvent('SFX '+KEYS[selPad][1]+' ← '+titleOf(id)+' (online bank)');sxList();}
+ else if(d.sxcue&&SX.map[d.sxcue]){const id=await sxAdd(SX.map[d.sxcue]);if(!id)return;const cu=show.cues[next];if(!cu||cu.type==='atmos'){toast('Keyingi cue\'ga ovoz qo\'yib bo\'lmaydi — sudrab boshqa cue ustiga tashlang');return;}cu.ref=id;delete cu.trim;saveShow();renderCues();toast('Q'+(next+1)+' · '+cu.name+' ← '+titleOf(id));logEvent('Cue ovozi: Q'+(next+1)+' ← '+titleOf(id)+' (online bank)');sxList();}
+});
+$('#libClose').addEventListener('click',()=>sxStop());
 function assetMetaApply(){const A=show.assetMeta||{};for(const id in A){const m=META[id];if(!m||m.kind!=='user')continue;if(A[id].title)m.title=A[id].title;m.cat=A[id].cat||null;}}
 const assetGroup=id=>{const m=META[id];if(!m)return 'user';if(m.kind==='user')return m.cat||'user';return m.kind.indexOf('atmos')===0?'atmos':m.kind;};
 function renderAll(){assetMetaApply();renderHeader();renderCues();renderScene();renderPads();renderPresets();renderLib();renderNow();nmWarm();}

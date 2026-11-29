@@ -3,6 +3,23 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.25.0: 🔍 Online SFX Bank — Ovozlar kutubxonasi ichida (CapCut uslubida)
+
+Header'dagi **kutubxona** tugmasi (Ctrl+L) → yangi **«Online SFX Bank»** yorlig'i. Mavjud «Mening ovozlarim» bo'limi, SFX tugmalar, cue'lar va sudrab tashlash o'zgarmagan.
+
+| Qism | Nima qiladi |
+|---|---|
+| Kategoriyalar | Trend, ★ Sevimlilar, Sahna / Teatr, Atmosfera, Qadam tovushlari, Eshik, Qurol / Portlash, Zarba, Tabiat, Olomon, Hayvonlar, Texnika, Kulgili, Swoosh, ASMR, Kino / Trailer |
+| Qidiruv | O'zbekcha yoki inglizcha: «eshik», «momaqaldiroq», «olomon», «door»… (o'zbekcha so'zlar avtomatik inglizchaga o'giriladi) |
+| Davomiylik | Barchasi · 0–3 s · 3–30 s · 30 s+ (atmosfera) |
+| ▶ Tinglash | Quloqchin (monitor) chiqishi yoqilgan bo'lsa — faqat quloqchinda. Esc / TO'XTATISH uni ham to'xtatadi |
+| ☆ Sevimlilar | Kompyuterda saqlanadi |
+| + Qo'shish | Ovoz kutubxonaga va Hujjatlar ichidagi bazaga yoziladi — keyin **internetsiz** ishlaydi |
+| Qo'shilgandan keyin | ⠿ sudrab SFX tugma / cue ustiga tashlash, yoki **→ SFX tugma N** (tanlangan tugma) va **→ Q N** (keyingi cue). SFX qulfi 🔒 hurmat qilinadi |
+| Litsenziya | Faqat **CC0** va **CC BY** (spektaklda ishlatish mumkin). CC BY'da muallif nomi ovoz nomiga yoziladi, manba havolasi jurnalga tushadi |
+
+Server: `functions/api/sfx.js` (bazaga tegmaydi). Manba: Openverse (kalitsiz — Freesound, Wikimedia Commons, Jamendo). Cloudflare'da `FREESOUND_KEY` secret qo'yilsa, to'g'ridan-to'g'ri Freesound ishlatiladi (ko'proq va aniqroq natija) — `ONLAYN-SOZLASH.md`, 6-bo'lim.
+
 ## 1.24.1: ● Sahna yozuvi — fayl yetib kelmasligi tuzatildi, 🎧 jonli tinglash
 
 | Avval | Endi |

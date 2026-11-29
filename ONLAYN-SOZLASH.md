@@ -46,6 +46,12 @@ github.com/settings/personal-access-tokens → `az-admin` tokeni → **Edit** �
 3. **Telegram bot** — @BotFather → `/newbot` (Sahna Ovozi uchun **alohida** bot; Daftar boti boshqa saytga ulangan) → token → **Botni ulash** → **Bog'lash** (havolani telefonda oching, START).
 4. **Tariflar** va **Sinov muddati (kun)** — kerak bo'lsa o'zgartiring.
 
+## 6. Online SFX Bank — Freesound kaliti (ixtiyoriy)
+Bank kalitsiz ham ishlaydi (Openverse orqali). Ko'proq va aniqroq natija uchun:
+1. freesound.org da ro'yxatdan o'ting → **freesound.org/apiv2/apply** → ariza (nomi: Sahna Ovozi) → **Client secret/Api key** ni nusxalang.
+2. Cloudflare → `sahna-ovozi` → Settings → **Variables and Secrets** → **Add** → nomi **`FREESOUND_KEY`**, turi **Secret**, qiymati — shu kalit.
+3. **Deployments → Retry deployment**.
+
 ## Admin imkoniyatlari
 | Bo'lim | Nima qiladi |
 | --- | --- |
