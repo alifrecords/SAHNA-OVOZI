@@ -144,6 +144,8 @@ kbd.nk{font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;margin-left:8px;p
 .lrow .btn{height:36px;padding:0 10px;font-size:12px}
 /* Online SFX Bank — kutubxona ichidagi yorliq (CapCut uslubida) */
 #lib.wide{width:min(780px,100%)}
+#libBtn{gap:6px;color:var(--teal);border-color:#2F6B5F}
+@media (max-width:640px){#libBtn .libl{display:none}}
 .libtabs{display:flex;gap:6px;padding:10px 16px 0;border-bottom:1px solid var(--line)}
 .libtabs button{height:36px;padding:0 14px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:var(--bg);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
 .libtabs button.on{background:#173B37;color:var(--teal);border-color:#2F6B5F}
@@ -630,7 +632,7 @@ body.dnd-asset .pads{outline:2px dashed rgba(79,195,181,.45);outline-offset:6px;
     <button class="btn" type="button" id="audioBadge" aria-label="Ovoz holati va tekshiruv">OVOZ: —</button>
     <div class="clock" id="clockBox"><span class="dot"></span><span class="st" style="font-size:12px;font-weight:700;letter-spacing:.1em" id="liveTxt">TAYYOR</span><span class="mono" style="font-size:22px;font-weight:700;margin-left:6px" id="clock">00:00:00</span></div>
     <button class="btn" id="tabBtn" type="button" aria-pressed="false" aria-label="Planshet rejimi">📱</button>
-    <button class="btn" id="libBtn" type="button" title="Ovozlar kutubxonasi (Ctrl+L)" aria-label="Ovozlar kutubxonasi"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1zM8 4h4v16H8zM14 5l3.5-1 3.5 15-3.5 1z"></path></svg></button>
+    <button class="btn" id="libBtn" type="button" title="Ovozlar kutubxonasi (Ctrl+L)" aria-label="Ovozlar kutubxonasi"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1zM8 4h4v16H8zM14 5l3.5-1 3.5 15-3.5 1z"></path></svg><span class="libl">Kutubxona</span></button>
     <button class="btn panic" id="panicBtn" type="button" title="Hammasini to'xtatish">■ TO'XTATISH · Esc</button>
   </header>
 
@@ -2363,7 +2365,7 @@ function mpPlace(){
    iPad / Android: brauzer Documents'ga to'g'ridan-to'g'ri yozolmaydi — baza ilovaning doimiy xotirasida, zaxira fayllari Fayllar/Yuklanmalarga. */
 const DEV=(()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
  return {ios,android,mac:!ios&&/Macintosh/.test(ua),win:/Windows/.test(ua),mobile:ios||android,ipad:/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)};})();
-const REL='https://github.com/alifrecords/SAHNA-OVOZI/releases/latest';
+const REL='https://sahna-ovozi.pages.dev/api/dl?f=';
 function instHdrUI(){const b=$('#instHdr');if(b)b.hidden=!!(NATIVE||isStandalone());}
 async function instPersist(){try{if(navigator.storage&&navigator.storage.persist){if(await navigator.storage.persisted())return true;return await navigator.storage.persist();}}catch(e){}return false;}
 async function instStore(){try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();return {used:e.usage||0,quota:e.quota||0};}}catch(e){}return null;}
@@ -2377,7 +2379,7 @@ function installApp(){
  if(DEV.ios){h+='<ol class="inststeps"><li><b>Safari</b>da <b>sahna-ovozi.pages.dev</b> ni oching (Chrome emas)</li><li>Pastdagi (iPad\'da — yuqoridagi) <b>Ulashish □↑</b> tugmasi</li><li><b>«Bosh ekranga qo\'shish»</b> (Add to Home Screen) → <b>Qo\'shish</b></li><li>Bosh ekrandagi <b>Sahna Ovozi</b> belgisidan oching</li></ol>';}
  else if(DEV.android){h+=can?'':'<ol class="inststeps"><li><b>Chrome</b>da <b>sahna-ovozi.pages.dev</b> ni oching</li><li>Yuqori o\'ngdagi <b>⋮</b> menyu</li><li><b>«Ilovani o\'rnatish»</b> yoki <b>«Bosh ekranga qo\'shish»</b></li><li>Bosh ekrandagi <b>Sahna Ovozi</b> belgisidan oching</li></ol>';}
  else{h+=can?'':'<ol class="inststeps"><li><b>Chrome</b> yoki <b>Edge</b>da <b>sahna-ovozi.pages.dev</b> ni oching</li><li>Manzil satrining o\'ng tomonidagi <b>⊕ O\'rnatish</b> belgisi (yoki ⋮ → «Sahna Ovozi\'ni o\'rnatish»)</li></ol>';
-  h+='<div class="instpc"><div class="flabel">Yoki to\'liq kompyuter dasturi (ASIO / M-Audio, oflayn)</div><div class="frow"><a class="btn" href="'+REL+'/download/Sahna-Ovozi-Windows.zip" target="_blank" rel="noopener">💻 Windows (Setup.exe)</a><a class="btn" href="'+REL+'/download/Sahna-Ovozi-macOS.zip" target="_blank" rel="noopener">🍎 macOS</a></div></div>';}
+  h+='<div class="instpc"><div class="flabel">Yoki to\'liq kompyuter dasturi (ASIO / M-Audio, oflayn)</div><div class="frow"><a class="btn" href="'+REL+'Sahna-Ovozi-Windows.zip" target="_blank" rel="noopener">💻 Windows (Setup.exe)</a><a class="btn" href="'+REL+'Sahna-Ovozi-macOS.zip" target="_blank" rel="noopener">🍎 macOS</a></div></div>';}
  h+='<div class="instdb"><div class="flabel">🗂 Ma\'lumotlar bazasi qayerda bo\'ladi</div>'+
   (DEV.mobile?'<p class="hint">'+(DEV.ios?'iPad / iPhone':'Android')+' brauzeri ilovalarga <b>Documents</b> papkasiga to\'g\'ridan-to\'g\'ri yozishga ruxsat bermaydi (Apple / Google cheklovi). Shuning uchun baza ilovaning <b>doimiy xotirasida</b> turadi — o\'rnatilgandan keyin o\'chib ketmaydi. Zaxira: <b>💾 Saqlash</b> — <code>.sahna</code> fayl '+(DEV.ios?'<b>Fayllar → Yuklanmalar</b> ga tushadi; uni Fayllar ilovasida <b>«Mening iPad\'im» → Sahna Ovozi</b> papkasiga ko\'chirib qo\'ying':'<b>Yuklanmalar (Download)</b> papkasiga tushadi')+'. Davom ettirish — <b>📂 Ochish</b>.</p>'
   :'<p class="hint">O\'rnatilgandan keyin <b>Documents</b> ichida <b>«Sahna Ovozi»</b> papkasi yaratiladi: <code>baza.json</code> (joriy holat), <code>ovozlar/</code> (barcha fayllar), <code>loyihalar/</code> (.sahna), <code>zaxira/</code> (har 10 daqiqada), <code>jurnal.txt</code>. Ilova har ochilganda shu papkadan davom etadi.</p>')+
@@ -3337,7 +3339,7 @@ setTimeout(linkCheck,2500);
    sahnadagi telefon (/kamera) unga jonli video va zal ovozini yuboradi. Hammasi 6 belgili xona kodi orqali (/api/remote).
    Ovoz va chiroq doim shu kompyuterdan chiqadi; internet uzilsa pult o'z holicha ishlayveradi. */
 const RM_API=(/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev';
-const RM_VER='1.25.0';
+const RM_VER='1.25.1';
 const RM={on:false,room:'',go:true,gen:0,ages:{},sent:'',postT:0,ack:'',err:false,last:''};
 try{const o=JSON.parse(localStorage.getItem('sahnaOvozi.rm')||'{}');RM.on=!!o.on;RM.room=/^[A-Z0-9]{6}$/.test(o.room||'')?o.room:'';RM.go=o.go!==false;}catch(e){}
 function rmSave(){try{localStorage.setItem('sahnaOvozi.rm',JSON.stringify({on:RM.on,room:RM.room,go:RM.go}));}catch(e){}}

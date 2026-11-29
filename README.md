@@ -3,6 +3,13 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.25.1: Kutubxona tugmasi yozuvli · o'rnatuvchilar pages.dev orqali
+
+| Avval | Endi |
+|---|---|
+| Kutubxona tugmasi faqat belgi edi | Yuqori panelda **📚 Kutubxona** yozuvi bilan (telefonda — faqat belgi) |
+| «O'rnatish» oynasidagi Windows / macOS tugmalari GitHub Releases'ga olib borardi | `sahna-ovozi.pages.dev/api/dl` orqali — repozitoriya yopiq (private) bo'lsa ham yuklab olinadi (`functions/api/dl.js`, Cloudflare Secret `GH_DL_TOKEN`) |
+
 ## 1.25.0: 🔍 Online SFX Bank — Ovozlar kutubxonasi ichida (CapCut uslubida)
 
 Header'dagi **kutubxona** tugmasi (Ctrl+L) → yangi **«Online SFX Bank»** yorlig'i. Mavjud «Mening ovozlarim» bo'limi, SFX tugmalar, cue'lar va sudrab tashlash o'zgarmagan.

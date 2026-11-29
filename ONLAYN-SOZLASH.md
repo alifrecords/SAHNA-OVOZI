@@ -52,6 +52,15 @@ Bank kalitsiz ham ishlaydi (Openverse orqali). Ko'proq va aniqroq natija uchun:
 2. Cloudflare → `sahna-ovozi` → Settings → **Variables and Secrets** → **Add** → nomi **`FREESOUND_KEY`**, turi **Secret**, qiymati — shu kalit.
 3. **Deployments → Retry deployment**.
 
+## 7. Kompyuter dasturini yuklab olish (repozitoriya yopiq bo'lgani uchun — majburiy)
+Repozitoriya **private**, shuning uchun Windows / macOS o'rnatuvchilari sayt orqali beriladi (`/api/dl`). Buning uchun:
+1. github.com/settings/personal-access-tokens → **Generate new token** (Fine-grained) → nomi `sahna-dl`, muddati — 1 yil.
+2. *Only select repositories* → **SAHNA-OVOZI** → Permissions → **Contents: Read-only** → **Generate**.
+3. Cloudflare → `sahna-ovozi` → Settings → **Variables and Secrets** → **Add** → nomi **`GH_DL_TOKEN`**, turi **Secret**, qiymati — shu token.
+4. **Deployments → Retry deployment**. Tekshirish: `https://sahna-ovozi.pages.dev/api/dl?f=Sahna-Ovozi-Windows.zip` yuklab olishni boshlashi kerak.
+
+Token muddati tugasa, yuklab olish sahifasi «vaqtincha yopiq» deydi — yangi token yaratib, shu Secret'ni almashtiring.
+
 ## Admin imkoniyatlari
 | Bo'lim | Nima qiladi |
 | --- | --- |
