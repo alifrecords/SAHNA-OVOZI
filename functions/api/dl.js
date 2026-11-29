@@ -20,8 +20,12 @@ export async function onRequestGet({ request, env }) {
   const f = new URL(request.url).searchParams.get("f") || "";
   if (!FILES.includes(f)) return page("Fayl topilmadi", "Bunday o'rnatuvchi yo'q. Pultdagi «O'rnatish» oynasidan qayta urinib ko'ring.", 404);
   const token = env.GH_DL_TOKEN || env.GH_TOKEN;
-  if (!token)
+  // Token hali qo'yilmagan: repo ochiq bo'lsa — to'g'ridan-to'g'ri GitHub'dan (eski usul)
+  if (!token) {
+    const pub = `https://github.com/${adminRepo(env)}/releases/latest/download/${f}`;
+    try { const h = await fetch(pub, { method: "HEAD", redirect: "manual" }); if (h.status >= 300 && h.status < 400) return Response.redirect(pub, 302); } catch (_) {}
     return page("Yuklab olish vaqtincha yopiq", "Kompyuter dasturini yuklab olish hozir sozlanmoqda. Brauzer versiyasidan foydalanishingiz mumkin yoki administrator bilan bog'laning.", 503);
+  }
   const repo = adminRepo(env);
   const H = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "User-Agent": "sahna-ovozi-dl" };
   try {
