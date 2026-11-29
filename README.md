@@ -3,6 +3,13 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.25.2: Online SFX Bank — «openverse 429» tuzatildi
+
+| Avval | Endi |
+|---|---|
+| Openverse kalitsiz so'rovlarni IP bo'yicha cheklaydi; Cloudflare serverlari IP'ni boshqa saytlar bilan bo'lishgani uchun tez-tez «429 — juda ko'p so'rov» chiqardi | Openverse rad etsa, bank avtomatik **Wikimedia Commons**'dan qidiradi (kalitsiz, limiti katta). Tartib: Freesound (`FREESOUND_KEY` bo'lsa) → Openverse → Wikimedia |
+| | Natijalar 1 soat keshlanadi — bir xil qidiruv manbaga qayta so'rov yubormaydi |
+
 ## 1.25.1: Kutubxona tugmasi yozuvli · o'rnatuvchilar pages.dev orqali
 
 | Avval | Endi |

@@ -2,7 +2,7 @@
 //   GET /api/sfx?q=door&cat=eshik&page=1   → qidiruv natijalari (faqat tijoratda ishlatish mumkin bo'lgan litsenziyalar: CC0, CC BY)
 //   GET /api/sfx?get=<audio manzil>          → ovoz faylini yetkazib beradi (pult uni kutubxonaga saqlaydi)
 // Manbalar: Freesound (Cloudflare Secret FREESOUND_KEY bo'lsa — eng yaxshi natija) va Openverse (kalitsiz:
-// Freesound + Wikimedia Commons + Jamendo). Kalit bo'lmasa ham bank ishlaydi.
+// Freesound + Wikimedia Commons + Jamendo); Openverse limit (429) bersa — Wikimedia Commons. Kalit bo'lmasa ham bank ishlaydi.
 // D1 kerak emas — bu fayl bazaga tegmaydi.
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
@@ -40,7 +40,8 @@ function licOf(s) {
   if (s.includes("sampling")) return "NC";
   if (s.includes("by-sa")) return "CC BY-SA";
   if (s.includes("by-nd")) return "CC BY-ND";
-  if (s === "by" || s.includes("attribution") || s.includes("/by/")) return "CC BY";
+  if (s === "by" || s.includes("attribution") || s.includes("/by/") || /^cc[ -]by( |$|-\d|\d)/.test(s)) return "CC BY";
+  if (s === "public domain" || s.startsWith("pd") || s.includes("public domain")) return "CC0";
   return "";
 }
 
@@ -95,11 +96,52 @@ async function viaOpenverse(q, page) {
   };
 }
 
+// Wikimedia Commons — kalitsiz, limiti katta (Openverse 429 bersa zaxira manba)
+async function viaCommons(q, page) {
+  const n = 30;
+  const p = new URLSearchParams({
+    action: "query", format: "json", formatversion: "2", origin: "*",
+    generator: "search", gsrnamespace: "6", gsrlimit: String(n), gsroffset: String((page - 1) * n),
+    gsrsearch: (q || "sound effect") + " filetype:audio",
+    prop: "imageinfo", iiprop: "url|mime|size|extmetadata|metadata",
+    iiextmetadatafilter: "LicenseShortName|Artist|ObjectName",
+  });
+  const r = await fetch("https://commons.wikimedia.org/w/api.php?" + p, { headers: { "User-Agent": "SahnaOvozi/1.0 (https://sahna-ovozi.pages.dev; theatre sound app)" } });
+  if (!r.ok) throw new Error("commons " + r.status);
+  const j = await r.json();
+  const pages = ((j.query && j.query.pages) || []).sort((a, b) => (a.index || 0) - (b.index || 0));
+  const strip = (h) => String(h || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  return {
+    total: pages.length,
+    more: !!j.continue,
+    items: pages.map((x) => {
+      const ii = (x.imageinfo && x.imageinfo[0]) || {}, em = ii.extmetadata || {};
+      const md = Array.isArray(ii.metadata) ? ii.metadata : [];
+      const len = md.find((m) => m.name === "length" || m.name === "playtime_seconds");
+      return {
+        id: "wm" + x.pageid,
+        title: strip((em.ObjectName && em.ObjectName.value) || String(x.title || "").replace(/^File:/, "").replace(/\.[a-z0-9]+$/i, "")),
+        author: strip(em.Artist && em.Artist.value),
+        src: "Wikimedia",
+        dur: Math.round((+(len && len.value) || 0) * 10) / 10,
+        lic: licOf(em.LicenseShortName && em.LicenseShortName.value),
+        page: ii.descriptionurl || "",
+        audio: ii.url || "",
+        size: ii.size || 0,
+      };
+    }).filter((x) => x.audio && x.lic && x.lic !== "NC" && x.lic !== "CC BY-ND" && x.size < MAX && /^audio\/|application\/ogg/.test(String((pages.find((p) => "wm" + p.pageid === x.id).imageinfo || [{}])[0].mime || ""))),
+  };
+}
+
 async function search(env, q, page) {
   if (env.FREESOUND_KEY) {
-    try { return await viaFreesound(env.FREESOUND_KEY, q, page); } catch (_) { /* Openverse'ga o'tadi */ }
+    try { return { ...(await viaFreesound(env.FREESOUND_KEY, q, page)), via: "freesound" }; } catch (_) { /* keyingi manbaga o'tadi */ }
   }
-  return await viaOpenverse(q, page);
+  try {
+    const r = await viaOpenverse(q, page);
+    if (r.items.length) return { ...r, via: "openverse" };
+  } catch (_) { /* 429 (limit) — Wikimedia'ga o'tadi */ }
+  return { ...(await viaCommons(q, page)), via: "wikimedia" };
 }
 
 async function proxyAudio(raw, ctx) {
@@ -134,7 +176,7 @@ export async function onRequestGet(ctx) {
     const hit = await cache.match(ck);
     if (hit) return hit;
     const data = await search(env, q, page);
-    const res = out({ q, page, ...data, via: env.FREESOUND_KEY ? "freesound" : "openverse" });
+    const res = out({ q, page, ...data });
     ctx.waitUntil(cache.put(ck, res.clone()));
     return res;
   } catch (e) {

@@ -3337,7 +3337,7 @@ setTimeout(linkCheck,2500);
    sahnadagi telefon (/kamera) unga jonli video va zal ovozini yuboradi. Hammasi 6 belgili xona kodi orqali (/api/remote).
    Ovoz va chiroq doim shu kompyuterdan chiqadi; internet uzilsa pult o'z holicha ishlayveradi. */
 const RM_API=(/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev';
-const RM_VER='1.25.1';
+const RM_VER='1.25.2';
 const RM={on:false,room:'',go:true,gen:0,ages:{},sent:'',postT:0,ack:'',err:false,last:''};
 try{const o=JSON.parse(localStorage.getItem('sahnaOvozi.rm')||'{}');RM.on=!!o.on;RM.room=/^[A-Z0-9]{6}$/.test(o.room||'')?o.room:'';RM.go=o.go!==false;}catch(e){}
 function rmSave(){try{localStorage.setItem('sahnaOvozi.rm',JSON.stringify({on:RM.on,room:RM.room,go:RM.go}));}catch(e){}}
@@ -3704,7 +3704,7 @@ function sxBuild(){
   '<div class="sxmain"><div class="sxtop"><form class="sxsearch" id="sxForm"><label><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8F99" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sxQ" type="search" autocomplete="off" placeholder="Qidirish: eshik, momaqaldiroq, olomon, door…" aria-label="Ovoz effekti qidirish"></label><button type="submit" class="btn primary">Qidirish</button></form>'+
   '<div class="sxchips" id="sxDur" role="group" aria-label="Davomiyligi"></div></div>'+
   '<div class="sxlist" id="sxList" aria-live="polite"></div>'+
-  '<div class="sxfoot">▶ tinglash: quloqchin (monitor) yoqilgan bo\'lsa — faqat quloqchinda. «+» — ovoz kutubxonaga va Hujjatlar ichidagi bazaga saqlanadi, keyin internetsiz ham ishlaydi. Faqat CC0 / CC BY litsenziyali ovozlar (spektaklda ishlatish mumkin; CC BY — muallif nomi ovoz nomida saqlanadi).</div></div>';
+  '<div class="sxfoot">▶ tinglash: quloqchin (monitor) yoqilgan bo\'lsa — faqat quloqchinda. «+» — ovoz kutubxonaga va Hujjatlar ichidagi bazaga saqlanadi, keyin internetsiz ham ishlaydi. Faqat CC0 / CC BY / CC BY-SA litsenziyali ovozlar (spektaklda ishlatish mumkin; CC BY — muallif nomi ovoz nomida saqlanadi).</div></div>';
  $('#sxForm').addEventListener('submit',e=>{e.preventDefault();SX.q=$('#sxQ').value.trim();if(SX.q&&SX.cat==='fav')SX.cat='trend';sxLoad(true);});
  sxNav();
 }
