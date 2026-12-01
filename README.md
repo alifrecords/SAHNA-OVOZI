@@ -3,6 +3,13 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.25.4: «Saqlash → yangi loyiha» katta loyihalarda ham ishlaydi
+
+| Avval | Endi |
+|---|---|
+| «Saqlanmagan o'zgarishlar» → **Saqlash** bosilganda pult avval butun loyihani yig'ardi (katta loyihada o'nlab soniya), keyin papkaga yozish ruxsatini so'rardi — brauzer bu vaqtda ruxsatni rad etardi va saqlash jim to'xtardi, yangi loyiha ochilmasdi | Avval fayl va yozish ruxsati olinadi (tugma bosilgan zahoti), keyin loyiha yig'iladi |
+| Saqlash muvaffaqiyatsiz bo'lsa hech narsa ko'rinmasdi | Oyna sababi bilan qayta chiqadi: qayta **Saqlash**, **Saqlamasdan davom etish** yoki **Bekor** |
+
 ## 1.25.3: «Yangi loyiha» tuzatildi
 
 | Avval | Endi |

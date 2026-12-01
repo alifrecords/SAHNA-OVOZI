@@ -3337,7 +3337,7 @@ setTimeout(linkCheck,2500);
    sahnadagi telefon (/kamera) unga jonli video va zal ovozini yuboradi. Hammasi 6 belgili xona kodi orqali (/api/remote).
    Ovoz va chiroq doim shu kompyuterdan chiqadi; internet uzilsa pult o'z holicha ishlayveradi. */
 const RM_API=(/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev';
-const RM_VER='1.25.3';
+const RM_VER='1.25.4';
 const RM={on:false,room:'',go:true,gen:0,ages:{},sent:'',postT:0,ack:'',err:false,last:''};
 try{const o=JSON.parse(localStorage.getItem('sahnaOvozi.rm')||'{}');RM.on=!!o.on;RM.room=/^[A-Z0-9]{6}$/.test(o.room||'')?o.room:'';RM.go=o.go!==false;}catch(e){}
 function rmSave(){try{localStorage.setItem('sahnaOvozi.rm',JSON.stringify({on:RM.on,room:RM.room,go:RM.go}));}catch(e){}}
@@ -4489,7 +4489,19 @@ async function addRecent(h){if(!h)return;const all=await DB.all();let r=(all.__r
 const FT=[{description:'Sahna Ovozi loyihasi',accept:{'application/x-sahna-ovozi':['.sahna'],'application/zip':['.zip']}}];
 async function saveProject(as,opt){
  if(!ctx)return;const silent=opt&&opt.silent;
- if(!silent)toast('Saqlanmoqda…');let blob;try{blob=await buildProject();}catch(e){toast('Loyihani tayyorlab bo\'lmadi: '+e.message);return;}
+ if(!silent)toast('Saqlanmoqda…');
+ // Fayl va yozish ruxsati og'ir yig'ishdan OLDIN olinadi: brauzer ruxsat/oynani faqat tugma bosilgan zahoti beradi,
+ // katta loyiha (yuzlab MB) yig'ilib bo'lguncha bu imkoniyat tugab qoladi va saqlash jim to'xtardi.
+ let pre=null;
+ if(!IS_FRAME&&CAN_FS){
+  try{let h=as?null:proj.handle;
+   if(silent){if(!h)return;try{if(h.queryPermission&&await TO(h.queryPermission({mode:'readwrite'}),3000,'timeout')!=='granted')return;}catch(e){return;}}
+   else{if(!h)h=await window.showSaveFilePicker({...(Store.mode==='folder'?{startIn:FS.dirs.loyihalar}:{}),suggestedName:(proj.name==='Nomsiz loyiha'?show.title.replace(/[\[\]]/g,'').trim()||'Loyiha':proj.name)+'.sahna',types:FT});
+    if(!(await verifyPerm(h,true))){toast('Faylga yozishga ruxsat berilmadi');saveProject.err='Faylga yozishga ruxsat berilmadi';return;}}
+   pre=h;
+  }catch(e){if(e&&e.name==='AbortError')return;if(silent)return;pre=null;}
+ }
+ let blob;try{blob=await buildProject();}catch(e){toast('Loyihani tayyorlab bo\'lmadi: '+e.message);saveProject.err='Loyihani tayyorlab bo\'lmadi: '+e.message;return;}
  if(IS_FRAME){
   let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){}
   if(!dl){projFrameNote();return;}
@@ -4498,10 +4510,7 @@ async function saveProject(as,opt){
   catch(e){const c=e&&e.code;toast(c==='declined'?'Saqlash bekor qilindi':(c==='rate_limited'?'Biroz kuting va qayta urinib ko\'ring':'Bu yerda saqlab bo\'lmadi'));if(c==='unavailable'||c==='not_granted')projFrameNote();}
   return;}
  if(CAN_FS){
-  try{let h=as?null:proj.handle;
-   if(silent){if(!h)return;try{if(h.queryPermission&&await TO(h.queryPermission({mode:'readwrite'}),3000,'timeout')!=='granted')return;}catch(e){return;}}
-   if(!h)h=await window.showSaveFilePicker({...(Store.mode==='folder'?{startIn:FS.dirs.loyihalar}:{}),suggestedName:(proj.name==='Nomsiz loyiha'?show.title.replace(/[\[\]]/g,'').trim()||'Loyiha':proj.name)+'.sahna',types:FT});
-   if(!(await verifyPerm(h,true))){toast('Faylga yozishga ruxsat berilmadi');return;}
+  if(pre)try{const h=pre;
    const w=await h.createWritable();await w.write(blob);await w.close();
    proj.handle=h;proj.name=h.name.replace(/\.sahna$/i,'');proj.dirty=false;renderProj();storeProj();if(!NATIVE)addRecent(h);if(typeof metaCache!=='undefined')metaCache.data=null;
    lastAutoAt=new Date();lastAuto=Date.now();
@@ -4532,10 +4541,10 @@ function newProject(demo){panic();projLoading=true;
  normShow(show);bank=0;cur=-1;next=0;const s=JSON.stringify(show);try{localStorage.setItem('sahnaOvozi.show',s);}catch(e){}Store.put('__show',s);
  applyMix();renderAll();projLoading=false;proj.name='Nomsiz loyiha';proj.handle=null;proj.dirty=false;renderProj();storeProj();
  toast(demo?'Namuna loyiha ochildi':'Bo\'sh loyiha ochildi — ✎ Tahrirlash bilan to\'ldiring');if(!demo&&!editing)setEditing(true);}
-function guardDirty(fn){
+function guardDirty(fn,note){
  if(!proj.dirty){fn();return;}
- openModal('Saqlanmagan o\'zgarishlar',"<p class=\"hint\" style=\"font-size:14px;color:var(--text)\">“"+esc(proj.name)+"” loyihasida faylga saqlanmagan o'zgarishlar bor. Davom etishdan oldin saqlaysizmi?</p>",
-  [{label:'Bekor',fn:()=>{}},{label:'Saqlamasdan davom etish',cls:'danger',fn:()=>{setTimeout(fn,30);}},{label:'Saqlash',cls:'primary',fn:()=>{saveProject(false).then(()=>{if(!proj.dirty)fn();});}}]);
+ openModal('Saqlanmagan o\'zgarishlar',(note?"<p class=\"hint\" style=\"font-size:13px;color:var(--rose,#F27A8A)\">⚠ "+esc(note)+"</p>":"")+"<p class=\"hint\" style=\"font-size:14px;color:var(--text)\">“"+esc(proj.name)+"” loyihasida faylga saqlanmagan o'zgarishlar bor. Davom etishdan oldin saqlaysizmi?</p>",
+  [{label:'Bekor',fn:()=>{}},{label:'Saqlamasdan davom etish',cls:'danger',fn:()=>{setTimeout(fn,30);}},{label:'Saqlash',cls:'primary',fn:()=>{saveProject.err='';saveProject(false).then(()=>{if(!proj.dirty)fn();else guardDirty(fn,saveProject.err||'Saqlash yakunlanmadi (bekor qilindi yoki ruxsat berilmadi). Qayta urinib ko\'ring yoki saqlamasdan davom eting.');},e=>guardDirty(fn,'Saqlab bo\'lmadi: '+(e&&e.message||e)));}}]);
 }
 function projFrameNote(){
  openModal('Faylga saqlash',"<p class=\"hint\" style=\"font-size:14px;color:var(--text)\">Bu sahifa Claude ichidagi himoyalangan oynada ochilgan — bu yerda brauzer faylni kompyuterga yozishga ruxsat bermaydi.</p><p class=\"hint\">Loyihani <b>.sahna</b> fayl qilib saqlash, Ctrl+S va so'nggi loyihalar <b>o'rnatilgan ilovada</b> to'liq ishlaydi. Bu yerda esa ishingiz shu brauzerda avtomatik saqlanib turadi.</p>",[{label:'Tushunarli',cls:'primary',fn:()=>{}}]);
