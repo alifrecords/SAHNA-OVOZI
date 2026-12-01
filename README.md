@@ -3,6 +3,13 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.25.3: «Yangi loyiha» tuzatildi
+
+| Avval | Endi |
+|---|---|
+| Ochiq loyihada saqlanmagan o'zgarish (●) bo'lsa, «Yaratish» bosilganda hech narsa bo'lmasdi — «Saqlanmagan o'zgarishlar» oynasi ochilib, shu zahoti yopilib qolardi | Oyna ko'rinadi: **Saqlash** / **Saqlamasdan davom etish** / **Bekor**. Tanlangandan keyin yangi loyiha yaratiladi va «Loyihalar»ga tushadi |
+| | Umumiy tuzatish: modal tugmasi boshqa oyna ochsa, u endi yopilib ketmaydi (boshqa joylardagi shunga o'xshash holatlar ham tuzaldi) |
+
 ## 1.25.2: Online SFX Bank — «openverse 429» tuzatildi
 
 | Avval | Endi |

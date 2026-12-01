@@ -3358,7 +3358,7 @@ const modalOpen=()=>$('#modal').classList.contains('open');
 $('#modal').addEventListener('click',async e=>{
  if(e.target.id==='modal'){closeModal();return;}
  const b=e.target.closest('button');if(!b||!mctx)return;const d=b.dataset;
- if(d.mbtn!=null){const btn=mctx._btns[+d.mbtn];const r=btn.fn&&btn.fn(b);if(r!==false)closeModal();return;}
+ if(d.mbtn!=null){const c=mctx,btn=c._btns[+d.mbtn];const r=btn.fn&&btn.fn(b);if(r!==false&&mctx===c)closeModal();return;}
  if(d.mup){const selId=d.mup;pickFile(async f=>{const id=await addUserAsset(f);if(id){const s=document.getElementById(selId);if(s){s.innerHTML=assetOptions(id,'user');s.value=id;s.dispatchEvent(new Event('change',{bubbles:true}));}}});return;}
  if(d.mprev){const s=document.getElementById(d.mprev);if(s&&s.value)preview(s.value);return;}
  if(mctx.click)mctx.click(e,b);
