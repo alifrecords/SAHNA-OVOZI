@@ -4350,8 +4350,12 @@ async function saveProject(as,opt){
  if(!IS_FRAME&&CAN_FS){
   try{let h=as?null:proj.handle;
    if(silent){if(!h)return;try{if(h.queryPermission&&await TO(h.queryPermission({mode:'readwrite'}),3000,'timeout')!=='granted')return;}catch(e){return;}}
-   else{if(!h)h=await window.showSaveFilePicker({...(Store.mode==='folder'?{startIn:FS.dirs.loyihalar}:{}),suggestedName:(proj.name==='Nomsiz loyiha'?show.title.replace(/[\[\]]/g,'').trim()||'Loyiha':proj.name)+'.sahna',types:FT});
-    if(!(await verifyPerm(h,true))){toast('Faylga yozishga ruxsat berilmadi');saveProject.err='Faylga yozishga ruxsat berilmadi';return;}}
+   else{
+    // Ochiq faylga yozish ruxsati bo'lmasa (masalan telefonda fayl faqat o'qish uchun ochilgan) — to'xtamaymiz:
+    // yangi fayl tanlash oynasi, u ham bo'lmasa pastdagi «yuklab olish» yo'li ishlaydi.
+    if(h&&!(await verifyPerm(h,true)))h=null;
+    if(!h){try{h=await window.showSaveFilePicker({...(Store.mode==='folder'?{startIn:FS.dirs.loyihalar}:{}),suggestedName:(proj.name==='Nomsiz loyiha'?show.title.replace(/[\[\]]/g,'').trim()||'Loyiha':proj.name)+'.sahna',types:FT});}catch(e){if(e&&e.name==='AbortError')throw e;h=null;}
+     if(h&&!(await verifyPerm(h,true)))h=null;}}
    pre=h;
   }catch(e){if(e&&e.name==='AbortError')return;if(silent)return;pre=null;}
  }

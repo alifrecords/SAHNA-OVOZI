@@ -3,6 +3,12 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.25.5: Telefonda «Saqlash» — «Faylga yozishga ruxsat berilmadi» bilan to'xtamaydi
+
+| Avval | Endi |
+|---|---|
+| Telefon brauzerida loyiha fayli faqat o'qish uchun ochilgan bo'lsa, **Saqlash** «Faylga yozishga ruxsat berilmadi» deb to'xtardi va yangi loyiha ochilmasdi | Ruxsat bo'lmasa: yangi fayl tanlash oynasi chiqadi; u ham bo'lmasa loyiha **«Yuklanmalar» papkasiga .sahna** qilib yuklab olinadi — keyin yangi loyiha ochiladi |
+
 ## 1.25.4: «Saqlash → yangi loyiha» katta loyihalarda ham ishlaydi
 
 | Avval | Endi |
