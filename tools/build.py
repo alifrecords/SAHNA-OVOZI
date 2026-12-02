@@ -15,6 +15,7 @@ for l in open(os.path.join(R, 'src', 'i18n_dict.tsv'), encoding='utf-8'):
     if ru == '—' and k != '—': ru = ''
     if en == '—' and k != '—': en = ''
     d[k] = [ru, en]
+t = t.replace('/*__CLOUD_JS__*/', open(os.path.join(R, 'src', 'cloud.js'), encoding='utf-8').read())  # ☁ Bulut moduli
 t = t.replace('/*__I18N_JS__*/', open(os.path.join(R, 'src', 'i18n.js'), encoding='utf-8').read().replace('/*__I18N__*/', json.dumps(d, ensure_ascii=False)))
 page = t.replace('/*__ASSETS__*/', json.dumps(assets)).replace('/*__META__*/', json.dumps(meta, ensure_ascii=False))
 APPVER = json.load(open(os.path.join(R, 'package.json'), encoding='utf-8'))['version']

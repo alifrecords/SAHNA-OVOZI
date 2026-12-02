@@ -61,6 +61,19 @@ Repozitoriya **private**, shuning uchun Windows / macOS o'rnatuvchilari sayt orq
 
 Token muddati tugasa, yuklab olish sahifasi «vaqtincha yopiq» deydi — yangi token yaratib, shu Secret'ni almashtiring.
 
+## 8. ☁ Bulut — loyihalarni onlayn saqlash (majburiy, 1 marta)
+Uyda boshlangan ishni ishxonada davom ettirish uchun loyihalar va ovoz fayllari **Cloudflare R2** omborida saqlanadi (10 GB gacha bepul).
+1. dash.cloudflare.com → **R2 Object Storage** → (birinchi marta: **Purchase R2 / Enable** — bepul tarif, karta so'ralishi mumkin, 10 GB gacha pul yechilmaydi) → **Create bucket** → nomi **`sahna-ovozi-bulut`** → Create.
+2. **Workers & Pages** → `sahna-ovozi` → **Settings → Bindings → Add → R2 bucket** → Variable name: **`BULUT`** → bucket: `sahna-ovozi-bulut` → Save.
+3. **Deployments → Retry deployment**.
+4. Tekshirish: pultda **☁ Bulut** → Ro'yxatdan o'tish → «Joriy loyihani bulutga yuklash». «Bulut ombori hali ulanmagan» chiqsa — 2-qadamni tekshiring.
+
+| Sozlama | Qayerda |
+| --- | --- |
+| Har akkauntga joy (standart 2 GB) | D1 → `so_kv` jadvali, `k = cloud_quota_mb` (masalan `5120` = 5 GB) yoki bitta akkauntga: `so_cu.quota` (baytda) |
+| Parolni tiklash | Telegram botda: `/parol login yangi_parol` |
+| Qurilmalar soni | Akkauntga 3 ta (`functions/api/_cloud.js` → `MAX_DEVICES`) — bitta to'lov shu qurilmalarning hammasida ishlaydi |
+
 ## Admin imkoniyatlari
 | Bo'lim | Nima qiladi |
 | --- | --- |
@@ -75,6 +88,6 @@ Pultning o'zida 💎 → **Admin** → GitHub tokeni: shu qurilmada hamma imkoni
 
 ## Eslatma
 - Litsenziya imzolangan va qurilmada **internetsiz** tekshiriladi; internet bo'lmasa ham pult muddati tugaguncha ishlaydi.
-- Foydalanuvchi ma'lumotlari (loyihalar, ovozlar) serverga **yuborilmaydi** — faqat qurilma kodi, versiya, platforma, til va litsenziya holati.
+- Foydalanuvchi ma'lumotlari (loyihalar, ovozlar) serverga faqat foydalanuvchi **☁ Bulut** ga kirib, loyihani bulutga yuklasa yuboriladi (o'z akkauntida, boshqalar ko'rmaydi). Aks holda — faqat qurilma kodi, versiya, platforma, til va litsenziya holati.
 - Claude ichidagi (artifakt) nusxa — egasining ko'rib chiqish nusxasi, unda to'lov so'ralmaydi.
 - Muammo: "D1 ulanmagan" → 2-bo'lim; "SAHNA_PRIV o'rnatilmagan" → 3-bo'lim, keyin Retry deployment.

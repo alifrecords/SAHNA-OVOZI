@@ -3,6 +3,21 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.26.0: ☁ Bulut — uyda boshlagan ishni ishxonada davom ettirish (Soundtrap kabi)
+
+| Avval | Endi |
+|---|---|
+| Loyiha faqat shu kompyuterda (Documents / Sahna Ovozi) turardi; boshqa kompyuterga .sahna faylni fleshka yoki Telegram orqali qo'lda ko'chirish kerak edi | Header'da **☁ Bulut** tugmasi: login (telefon, email yoki nom) + parol bilan akkaunt. **Joriy loyihani bulutga yuklash** — keyin har o'zgarishdan bir necha soniya keyin o'zi bulutga yoziladi (avto-sinxron) |
+| Ishxonada uydagi ishni ochish uchun faylni olib kelish kerak edi | Ishxonada shu akkaunt bilan kirasiz → Bosh sahifadagi **☁ Bulutdagi loyihalar** yoki ☁ Bulut oynasidan **Ochish** — barcha cue'lar, banklar, mikser, dublaj sozlamalari va ovoz fayllari bilan |
+| Har saqlashda butun loyiha (yuzlab MB) yuborilardi | Ovoz fayllari SHA-256 bo'yicha **bir marta** yuklanadi; keyingi saqlashlarda faqat loyiha tuzilishi (bir necha KB). Boshqa kompyuterda allaqachon bor fayllar qayta yuklab olinmaydi |
+| Ikki joyda bir vaqtda o'zgartirilsa, biri ikkinchisini jim o'chirib yuborishi mumkin edi | **Ziddiyat himoyasi:** bulutda yangiroq versiya bo'lsa avto-saqlash to'xtaydi va so'raydi: «Bulutdagini ochish» yoki «Meniki ustidan yozilsin». Pult oyna faol bo'lganda boshqa qurilmadagi o'zgarishni o'zi sezadi va taklif qiladi |
+| Eski holatga qaytish faqat lokal zaxiradan | **Versiyalar:** har 10 daqiqalik ishdan bitta nusxa (oxirgi 30 ta) bulutda; istalganini ochish mumkin |
+| Har kompyuter alohida qurilma kodi — alohida to'lov | **Bitta to'lov — akkauntdagi 3 tagacha qurilma:** akkauntga ulangan kompyuterga litsenziya o'zi o'tadi. Qurilmani ☁ Bulut oynasidan uzish mumkin |
+| | Internet bo'lmasa pult odatdagidek ishlaydi (lokal baza joyida), ulanganda o'zi yuklaydi. Joy: akkauntga 2 GB (admin o'zgartiradi), «Joyni tozalash» keraksiz fayllarni o'chiradi |
+| | Admin: Telegram botda `/parol login yangi_parol` — parolni tiklash |
+
+Server: `functions/api/cloud/*` (D1 jadvallari `so_cu`, `so_cs`, `so_cd`, `so_cp`, `so_cb`), ovozlar va loyihalar — Cloudflare **R2** (`BULUT`). Sozlash: ONLAYN-SOZLASH.md → 8-bo'lim.
+
 ## 1.25.5: Telefonda «Saqlash» — «Faylga yozishga ruxsat berilmadi» bilan to'xtamaydi
 
 | Avval | Endi |

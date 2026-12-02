@@ -1,4 +1,5 @@
 // Telegram webhook. Xaridor: /start <qurilma kodi> → tarif → karta → chek → admin tasdiqlaydi → Sahna Ovozi o'zi faollashadi.
+import { ensureCloud, hashPass, normLogin } from "../_cloud.js";
 import { guard, json, kvGet, kvSet, getSettings, saveSettings, normDev, DEV_RE } from "../_db.js";
 import { tg, send, esc, fmtSum, fmtDev, createPayment, approvePayment, rejectPayment, issue, adminChat } from "../_sahna.js";
 
@@ -72,7 +73,17 @@ async function onAdminCommand(env, msg, cmd, arg) {
     await saveSettings(db, st);
     return send(env, msg.chat.id, `Karta saqlandi: <code>${st.card.number}</code> · ${esc(st.card.holder)}`);
   }
-  return send(env, msg.chat.id, "Admin buyruqlari:\n/kutilayotgan — tasdiqlanmagan to'lovlar\n/kod ST SO-XXXX-XXXX-XXXX — qo'lda kod\n/karta 8600… Ism — kartani almashtirish");
+  if (cmd === "/parol") { // /parol login yangi_parol — bulut akkaunti parolini tiklash
+    const [lg, np] = String(arg || "").trim().split(/\s+/);
+    if (!lg || !np || np.length < 6) return send(env, msg.chat.id, "Foydalanish: /parol login yangi_parol (kamida 6 belgi)");
+    await ensureCloud(db);
+    const u = await db.prepare("SELECT uid FROM so_cu WHERE login = ?").bind(normLogin(lg)).first();
+    if (!u) return send(env, msg.chat.id, "Bunday bulut akkaunti yo'q: " + esc(lg));
+    const h = await hashPass(np);
+    await db.batch([db.prepare("UPDATE so_cu SET salt = ?, hash = ? WHERE uid = ?").bind(h.salt, h.hash, u.uid), db.prepare("DELETE FROM so_cs WHERE uid = ?").bind(u.uid)]);
+    return send(env, msg.chat.id, `☁ Parol yangilandi: <code>${esc(normLogin(lg))}</code>. Barcha qurilmalarda qayta kirish kerak.`);
+  }
+  return send(env, msg.chat.id, "Admin buyruqlari:\n/kutilayotgan — tasdiqlanmagan to'lovlar\n/kod ST SO-XXXX-XXXX-XXXX — qo'lda kod\n/karta 8600… Ism — kartani almashtirish\n/parol login yangi_parol — bulut akkaunti parolini tiklash");
 }
 async function handle(env, u) {
   const db = env.DB;

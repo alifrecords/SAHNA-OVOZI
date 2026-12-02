@@ -219,6 +219,21 @@ select.inp{padding-right:28px}
 .bname{display:flex;flex-direction:column;line-height:1.05}
 .bsub{font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-top:4px}
 .btn.proj{display:flex;align-items:center;gap:8px;max-width:260px}
+/* ☁ Bulut */
+.cloudbtn{display:inline-flex;align-items:center;gap:6px}
+.cloudbtn .cdot{width:8px;height:8px;border-radius:50%;background:#6B7280;flex:none}
+.cloudbtn[data-st=ok]{border-color:#3DD68C!important;color:#3DD68C}.cloudbtn[data-st=ok] .cdot{background:#3DD68C;box-shadow:0 0 6px #3DD68C}
+.cloudbtn[data-st=sync] .cdot,.cloudbtn[data-st=wait] .cdot{background:#F5A524;animation:cpulse 1s ease-in-out infinite}
+.cloudbtn[data-st=sync],.cloudbtn[data-st=wait]{color:#F5A524}
+.cloudbtn[data-st=newer]{border-color:#5AA9FF!important;color:#5AA9FF}.cloudbtn[data-st=newer] .cdot{background:#5AA9FF;animation:cpulse 1s ease-in-out infinite}
+.cloudbtn[data-st=err]{color:#F27A8A}.cloudbtn[data-st=err] .cdot,.cloudbtn[data-st=net] .cdot{background:#F27A8A}
+.cloudbtn[data-st=idle] .cdot{background:#9CA3AF}
+@keyframes cpulse{50%{opacity:.35}}
+.cprow{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line2);border-radius:10px;margin:6px 0;background:#16181D}
+.cprow.cur{border-color:#3DD68C}
+.cprow .cpi{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.cprow .cpi .muted{font-size:12px}
+.cbar{height:8px;border-radius:4px;background:#23262D;overflow:hidden;margin:4px 0 8px}.cbar i{display:block;height:100%;background:linear-gradient(90deg,#3DD68C,#F5A524)}
+@media (max-width:900px){.cloudbtn .cbl{display:none}}
 .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pdirty{color:var(--amber);font-size:14px}
 #asBtn{display:flex;align-items:center;gap:6px;white-space:nowrap}#asBtn .asdot{width:8px;height:8px;border-radius:50%;background:#555}#asBtn .asst{font:700 10px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:3px 5px;border-radius:4px;background:#2a2a30;color:#9aa}#asBtn.on{border-color:#2F6B63;color:#7FE0D3}#asBtn.on .asdot{background:#3DD6C3;box-shadow:0 0 6px #3DD6C3}#asBtn.on .asst{background:#1E4A44;color:#9FF0E4}#asBtn.wait .asdot{background:#F2A93B;box-shadow:0 0 6px #F2A93B}
@@ -618,6 +633,7 @@ body.dnd-asset .pads{outline:2px dashed rgba(79,195,181,.45);outline-offset:6px;
     <button class="btn" id="licBtn" type="button" title="Tarif, sinov muddati va to'lov"><span aria-hidden="true">💎</span><span class="lct">Sinov</span></button>
     <button class="btn" id="dbBtn" type="button" aria-label="Ma'lumotlar bazasi va jurnal">Baza</button>
     <button class="btn" id="asBtn" type="button" aria-pressed="true" title="Avtosaqlash: yoqish / o'chirish (Ctrl+Shift+A)"><span class="asdot"></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="aslbl">Avto saqlash</span><b class="asst">YOQIQ</b></button>
+    <button class="btn cloudbtn" id="cloudBtn" type="button" data-st="off" title="☁ Bulut: onlayn saqlash va boshqa kompyuterda davom ettirish" aria-label="Bulut: onlayn saqlash"><span class="cdot" aria-hidden="true"></span><span aria-hidden="true">☁</span><span class="cbl">Bulut</span></button>
     <button class="btn proj" id="projBtn" type="button" aria-label="Loyiha: saqlash va ochish"><span class="pname">Loyiha</span></button>
     <button class="btn" id="editBtn" type="button" aria-pressed="false">✎ Tahrirlash</button>
     <button class="btn" type="button" id="audioBadge" aria-label="Ovoz holati va tekshiruv">OVOZ: —</button>
@@ -4277,7 +4293,7 @@ const CAN_FS=!IS_FRAME&&'showSaveFilePicker' in window;
 const MAGIC='SAHNAOVOZI\u00001';
 const proj={name:'Nomsiz loyiha',handle:null,dirty:false};
 let projLoading=false;
-function markDirty(){if(projLoading)return;if(!proj.dirty){proj.dirty=true;renderProj();storeProj();}}
+function markDirty(){if(projLoading)return;if(window.CLOUD_TOUCH)CLOUD_TOUCH();if(!proj.dirty){proj.dirty=true;renderProj();storeProj();}}
 function storeProj(){const h=proj.handle;const fake=h&&(h.__abs||h.__rel);
  Store.put('__proj',{name:proj.name,dirty:proj.dirty,handle:fake?null:h,pathAbs:h&&h.__abs||null,pathRel:h&&h.__rel||null});}
 function renderProj(){
@@ -4321,6 +4337,11 @@ async function loadProjectBuffer(ab,name,handle){
  else{let z=null;try{z=await zipRead(ab);}catch(e){throw new Error('Arxivni o\'qib bo\'lmadi: '+e.message);}
   if(!z||!z['loyiha.json'])throw new Error('Bu fayl Sahna Ovozi loyihasi emas');
   head=JSON.parse(new TextDecoder().decode(z['loyiha.json']));getData=a=>{const d=z[a.path];if(!d)throw 0;return d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength);};}
+ if(window.CLOUD_LOADED)CLOUD_LOADED(null); // fayldan ochildi — bulut bog'lanishi uziladi
+ return applyProjectHead(head,getData,name,handle);
+}
+/* loyiha tuzilishi + ovozlarni pultga qo'yish (fayldan ham, ☁ bulutdan ham) */
+async function applyProjectHead(head,getData,name,handle){
  if(!validShow(head.show))throw new Error('Loyiha ichidagi ma\'lumot buzilgan');
  panic();projLoading=true;
  try{
@@ -4394,7 +4415,7 @@ async function openFile(f,h){try{await loadProjectBuffer(await f.arrayBuffer(),f
 async function openRecent(i){const all=await DB.all();const r=(all.__recent||[])[i];if(!r)return;
  if(!(await verifyPerm(r.handle,false))){toast('Faylga kirishga ruxsat berilmadi');return;}
  try{await openFile(await r.handle.getFile(),r.handle);addRecent(r.handle);}catch(e){toast('Fayl topilmadi — ko\'chirilgan yoki o\'chirilgan bo\'lishi mumkin');}}
-function newProject(demo){panic();projLoading=true;
+function newProject(demo){if(window.CLOUD_LOADED)CLOUD_LOADED(null);panic();projLoading=true;
  show=demo?clone(DEFAULT_SHOW):normShow({v:1,title:'Yangi spektakl',act:'1-parda',cues:[],scenes:{},banks:[{name:'A · Asosiy',pads:Array(16).fill(null)}],mix:{},dubfx:{preset:'clean',amount:.6},fade:3});
  normShow(show);bank=0;cur=-1;next=0;const s=JSON.stringify(show);try{localStorage.setItem('sahnaOvozi.show',s);}catch(e){}Store.put('__show',s);
  applyMix();renderAll();projLoading=false;proj.name='Nomsiz loyiha';proj.handle=null;proj.dirty=false;renderProj();storeProj();
@@ -4415,7 +4436,7 @@ async function projMenu(){
   (Store.mode==='folder'?await (async()=>{const L=[];try{for await (const [n,h] of FS.dirs.loyihalar.entries())if(h.kind==='file'&&/\.sahna(\.zip)?$/i.test(n))L.push(n);}catch(e){}L.sort();window.__fl=L;return L.length?'<div class="field"><span class="flabel">Documents / Sahna Ovozi / loyihalar</span>'+L.map((n,i)=>'<button type="button" class="btn" style="justify-content:flex-start" data-floj="'+i+'">'+esc(n)+'</button>').join('')+'</div>':'';})():'')+
   (rec.length&&CAN_FS?'<div class="field"><span class="flabel">So\'nggi loyihalar</span>'+rec.map((r,i)=>'<button type="button" class="btn" style="justify-content:flex-start;text-align:left" data-recent="'+i+'">'+esc(r.name)+' <span class="muted" style="font-weight:500;margin-left:8px">'+new Date(r.at).toLocaleString(AZL())+'</span></button>').join('')+'</div>':'')+
   '<div class="field"><span class="flabel">Avtosaqlash (Cubase kabi)</span><div class="frow"><label class="chk" style="min-height:36px"><input type="checkbox" id="asOn"'+(AUTOSAVE.on?' checked':'')+'> Loyiha faylini avtomatik saqlash</label><select class="inp" id="asMin" style="max-width:170px" aria-label="Avtosaqlash oralig\'i">'+[1,2,5,10].map(m=>'<option value="'+m+'"'+(AUTOSAVE.min===m?' selected':'')+'>har '+m+' daqiqada</option>').join('')+'</select></div><p class="hint">'+(proj.handle?(lastAutoAt?'Oxirgi avtosaqlash: '+lastAutoAt.toLocaleTimeString(AZL()):'Loyiha fayli ulangan — o\'zgarish bo\'lsa avtomatik saqlanadi'):'Avtosaqlash loyiha bir marta Ctrl+S bilan faylga saqlangandan keyin ishlaydi')+(Store.mode==='folder'?' · nusxalar: zaxira/loyihalar (oxirgi 10 ta)':'')+'. Joriy holat (cue, banklar, mikser, ish joyi) esa har o\'zgarishda bazaga yoziladi.</p></div>'+
-  '<p class="hint"><b>Boshqa kompyuterda davom ettirish:</b> .sahna faylni fleshka, Telegram yoki bulut orqali ko\'chiring va u yerda “Ochish” — barcha ovozlar, kesishlar, darajalar va qaysi cue\'da to\'xtaganingiz bilan ochiladi.</p>'+
+  '<p class="hint"><b>Boshqa kompyuterda davom ettirish:</b> eng osoni — <b>☁ Bulut</b> tugmasi: akkauntga kiring, loyihani bulutga yuklang, ishxonada shu akkaunt bilan kirib «Bulutdagi loyihalar»dan oching. Yoki .sahna faylni fleshka / Telegram orqali ko\'chiring va u yerda “Ochish” — barcha ovozlar, kesishlar, darajalar va qaysi cue\'da to\'xtaganingiz bilan ochiladi.</p>'+
   '<p class="hint">Loyiha fayli ichida: cue ro\'yxati, SFX banklar, atmosferalar, mikser va dublaj sozlamalari hamda siz yuklagan barcha ovoz fayllari. Faylni boshqa kompyuter yoki telefonga ko\'chirib, xuddi shu holatda ochish mumkin.</p>';
  openModal('Loyiha',body,[{label:'Yopish',fn:()=>{}}],{change:e=>{if(e.target.id==='asOn'){AUTOSAVE.on=e.target.checked;saveSettings();}else if(e.target.id==='asMin'){AUTOSAVE.min=+e.target.value;saveSettings();}},click:(e,b)=>{
   if(b.id==='pjSave'){closeModal();saveProject(false);}
@@ -4550,7 +4571,8 @@ async function renderHub(){
   let recent='';
   if(hasProjDir()){const L=(await listProjects(FS.dirs.loyihalar)).sort((a,b)=>b.mtime-a.mtime).slice(0,8);recent='<div class="between"><h2>So\'nggi loyihalar</h2>'+(L.length?'<button type="button" class="btn" data-hpage="projects">Hammasi →</button>':'')+'</div>'+(L.length?'<div class="pgrid">'+L.map(p=>projCard(p)).join('')+'</div>':'<div class="empty">Hali saqlangan loyiha yo\'q. “+ Yangi loyiha” bilan boshlang.</div>');}
   else recent=noDir;
-  M.innerHTML='<h1 class="hh1">Xush kelibsiz'+(profile.custom?', '+esc(profile.name.split(' ')[0]):'')+'</h1>'+actions+curBlock+'<div class="between"><h2>Shablonlar</h2><button type="button" class="btn" data-hpage="templates">Hammasi →</button></div><div class="tgrid">'+TPL.map(tplCard).join('')+'</div>'+recent;
+  M.innerHTML='<h1 class="hh1">Xush kelibsiz'+(profile.custom?', '+esc(profile.name.split(' ')[0]):'')+'</h1>'+actions+curBlock+'<div class="between"><h2>Shablonlar</h2><button type="button" class="btn" data-hpage="templates">Hammasi →</button></div><div class="tgrid">'+TPL.map(tplCard).join('')+'</div><div id="hubCloud"></div>'+recent;
+  CLOUD.hubBlock(document.getElementById('hubCloud'));
  }else if(hubPage==='projects'){
   if(!hasProjDir()){M.innerHTML='<h1 class="hh1">Loyihalar</h1>'+actions+noDir;return;}
   let L=await listProjects(FS.dirs.loyihalar);const q=hubQuery.toLowerCase();if(q)L=L.filter(p=>(p.name+' '+p.title+' '+p.act).toLowerCase().includes(q));
@@ -4749,9 +4771,10 @@ const LIC=(()=>{
   dev();refresh();
   if(!IS_FRAME){fetchCfg();setTimeout(()=>hello(false),4000);setInterval(()=>{refresh();},60000);window.addEventListener('online',()=>{hello(true);fetchCfg();});}
  }
- return {init,open,refresh,locked,pro,get st(){return ST;},dev,fmtDev,api};
+ return {init,open,refresh,locked,pro,get st(){return ST;},dev,fmtDev,api,check:checkLic};
 })();
 window.LIC_REFRESH=()=>LIC.refresh();
+/*__CLOUD_JS__*/
 window.LIC_OPEN=()=>{if(modalOpen())closeModal();setTimeout(()=>LIC.open(),30);};
 function proOnly(what){if(LIC.pro())return true;toast('💎 '+what+' — Pro tarifida. Tarif oynasini oching.');return false;}
 function hideHub(){$('#hub').hidden=true;document.body.classList.remove('hub-open');LIC.refresh();}
@@ -4957,6 +4980,7 @@ async function boot(){
   $('#gate').remove();tabApply();chLoad();chSchedule();setTimeout(shrCheck,800);instHdrUI();if(isStandalone())instPersist();setTimeout(()=>baseWizard(),1500);$('#goBtn').focus({preventScroll:true});requestAnimationFrame(loop);updateBadge();
   setTimeout(()=>{if(ctx.state!=='running')runDiag(true);},600);
   LIC.init();
+  try{CLOUD.init();window.CLOUD_TOUCH=CLOUD.touch;window.CLOUD_LOADED=CLOUD.onLoaded;}catch(e){console.warn('cloud',e);}
   logEvent('Ilova ochildi · '+(NATIVE?'o\'rnatilgan dastur v'+APP_VERSION:isStandalone()?'o\'rnatilgan ilova':'brauzer')+' · baza: '+(Store.mode==='folder'?'Documents/'+FS.root.name:'brauzer'));
   let opened=false;
   if(launchFile){const h=launchFile;launchFile=null;await openFile(await h.getFile(),h);addRecent(h);opened=true;}
