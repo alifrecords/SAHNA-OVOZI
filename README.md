@@ -3,6 +3,14 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.26.1: Online SFX Bank — tinglash to'xtamay qolishi tuzatildi
+
+| Avval | Endi |
+|---|---|
+| Ovoz yuklanayotganda (…) boshqa ▶ bosilsa, ikkalasi ham chalinardi; pult faqat oxirgisini eslardi — oldingisi to'xtatib bo'lmaydigan bo'lib qolardi (uzun atmosferalarda daqiqalab) | Har bosish o'z navbatini oladi: kechikib yuklangan eski so'rov chalinmaydi, bir vaqtda faqat bitta tinglash |
+| Yuklanayotgan ▶ ni qayta bosish bekor qilmasdi | Qayta bosish — bekor qilish |
+| «Sahnani so'ndirish» (Num 0) bank tinglashiga ta'sir qilmasdi | «Sahnani so'ndirish», ■ TO'XTATISH (Esc) va kutubxonani yopish — bank tinglashini ham to'xtatadi |
+
 ## 1.26.0: ☁ Bulut — uyda boshlagan ishni ishxonada davom ettirish (Soundtrap kabi)
 
 | Avval | Endi |
