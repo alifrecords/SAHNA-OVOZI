@@ -3,6 +3,18 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.26.2: Loyihaga kirish va chiqish — ishonchli va ko'rinadigan
+
+| Avval | Endi |
+|---|---|
+| Hozir ochiq turgan loyihaning kartasi bosilsa, u «Saqlanmagan o'zgarishlar» deb so'rab, diskdan qayta yuklanardi (katta loyihada — daqiqalab) | Ochiq loyiha kartasi **● Ochiq** deb belgilangan; bosilsa **darhol** pultga qaytadi (qayta yuklamaydi) |
+| Katta loyiha (yuzlab MB) ochilayotganda ekranda hech narsa ko'rinmasdi — «ochilmayapti» tuyulardi | **«Loyiha ochilmoqda»** oynasi: fayl o'qilmoqda → «12 / 41 ovoz tayyor» va jarayon chizig'i |
+| Kartani qayta-qayta bosish bir nechta ochishni boshlab yuborardi | Ochish davomida qayta bosish bloklanadi («biroz kuting») |
+| Ochilmasa — kichik xabar chiqib, Bosh sahifa baribir yopilardi | **«Loyihani ochib bo'lmadi»** oynasi sababi bilan; joriy ish o'zgarmaydi, Bosh sahifa ochiq qoladi |
+| O'chirilgan/ko'chirilgan fayl kartasi bosilsa — tushunarsiz xato | «Loyiha topilmadi» oynasi va ro'yxat yangilanadi |
+
+Diskdagi nusxani majburan qayta ochish: kartadagi **⋯ → Ochish**.
+
 ## 1.26.1: Online SFX Bank — tinglash to'xtamay qolishi tuzatildi
 
 | Avval | Endi |

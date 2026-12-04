@@ -3353,7 +3353,7 @@ setTimeout(linkCheck,2500);
    sahnadagi telefon (/kamera) unga jonli video va zal ovozini yuboradi. Hammasi 6 belgili xona kodi orqali (/api/remote).
    Ovoz va chiroq doim shu kompyuterdan chiqadi; internet uzilsa pult o'z holicha ishlayveradi. */
 const RM_API=(/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev';
-const RM_VER='1.26.1';
+const RM_VER='1.26.2';
 const RM={on:false,room:'',go:true,gen:0,ages:{},sent:'',postT:0,ack:'',err:false,last:''};
 try{const o=JSON.parse(localStorage.getItem('sahnaOvozi.rm')||'{}');RM.on=!!o.on;RM.room=/^[A-Z0-9]{6}$/.test(o.room||'')?o.room:'';RM.go=o.go!==false;}catch(e){}
 function rmSave(){try{localStorage.setItem('sahnaOvozi.rm',JSON.stringify({on:RM.on,room:RM.room,go:RM.go}));}catch(e){}}
@@ -4488,26 +4488,27 @@ async function buildProject(){
  files.unshift({name:'loyiha.json',data:new TextEncoder().encode(JSON.stringify(head,null,1))});
  return zipBuild(files);
 }
-async function loadProjectBuffer(ab,name,handle){
+async function loadProjectBuffer(ab,name,handle,prog){
  const u=new Uint8Array(ab),mg=new TextEncoder().encode(MAGIC);let head,getData;
  if(mg.every((b,i)=>u[i]===b)){const hl=new DataView(ab,mg.length,4).getUint32(0,true),hs=mg.length+4;head=JSON.parse(new TextDecoder().decode(u.subarray(hs,hs+hl)));const base=hs+hl;getData=a=>ab.slice(base+a.offset,base+a.offset+a.length);}
  else{let z=null;try{z=await zipRead(ab);}catch(e){throw new Error('Arxivni o\'qib bo\'lmadi: '+e.message);}
   if(!z||!z['loyiha.json'])throw new Error('Bu fayl Sahna Ovozi loyihasi emas');
   head=JSON.parse(new TextDecoder().decode(z['loyiha.json']));getData=a=>{const d=z[a.path];if(!d)throw 0;return d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength);};}
  if(window.CLOUD_LOADED)CLOUD_LOADED(null); // fayldan ochildi — bulut bog'lanishi uziladi
- return applyProjectHead(head,getData,name,handle);
+ return applyProjectHead(head,getData,name,handle,prog);
 }
 /* loyiha tuzilishi + ovozlarni pultga qo'yish (fayldan ham, ☁ bulutdan ham) */
-async function applyProjectHead(head,getData,name,handle){
+async function applyProjectHead(head,getData,name,handle,prog){
  if(!validShow(head.show))throw new Error('Loyiha ichidagi ma\'lumot buzilgan');
  panic();projLoading=true;
  try{
   for(const id of Object.keys(overrides)){if(!head.assets.some(a=>a.id===id)){delete overrides[id];Store.del(id);if(origBuffers[id])buffers[id]=origBuffers[id];else delete buffers[id];}}
-  let bad=0;
+  let bad=0,done=0;if(prog)prog(0,head.assets.length);
   for(const a of head.assets){
    try{const data=getData(a);const buf=await decode(data.slice(0));buffers[a.id]=buf;
     if(a.kind==='user'){META[a.id]={kind:'user',title:a.title,file:a.name,loop:false,gain:0,dur:buf.duration,group:a.group||null};Store.put(a.id,{name:a.name,title:a.title,data,group:a.group||null});}
-    else if(META[a.id]){overrides[a.id]={name:a.name};Store.put(a.id,{name:a.name,data});}}catch(e){bad++;}}
+    else if(META[a.id]){overrides[a.id]={name:a.name};Store.put(a.id,{name:a.name,data});}}catch(e){bad++;}
+   done++;if(prog)prog(done,head.assets.length);}
   show=normShow(head.show);bank=0;cur=-1;next=0;scene=null;restorePos();
   const s=JSON.stringify(show);try{localStorage.setItem('sahnaOvozi.show',s);}catch(e){}Store.put('__show',s);
   applyMix();renderAll();
@@ -4568,7 +4569,25 @@ async function openProject(){
   return;}
  pickFile(f=>openFile(f,null),'.sahna,.zip,.txt,application/zip,application/octet-stream,text/plain');
 }
-async function openFile(f,h){try{await loadProjectBuffer(await f.arrayBuffer(),f.name,h);}catch(e){toast(e.message||'Faylni ochib bo\'lmadi');}}
+let projOpening=false;
+// Loyihani ochish: katta loyihada jarayon ko'rinadi (o'qish → ovozlar), ikki marta bosish bloklanadi, xato bo'lsa sababi oynada.
+async function openFile(f,h){
+ if(projOpening){toast('Loyiha ochilmoqda — biroz kuting');return false;}
+ projOpening=true;const nm=String(f&&f.name||'Loyiha').replace(/(\.sahna)?(\.zip|\.txt)?$/i,'');const size=+(f&&f.size)||0;
+ const set=(pct,msg)=>{const b=document.getElementById('opBar'),m=document.getElementById('opMsg');if(b)b.style.width=Math.max(2,Math.min(100,pct))+'%';if(m)m.textContent=msg;};
+ if(size>5*1048576)openModal('Loyiha ochilmoqda',"<p style=\"font-size:15px;margin:0\"><b>"+esc(nm)+"</b></p><div style=\"height:10px;border-radius:6px;background:#22252C;overflow:hidden\"><div id=\"opBar\" style=\"height:100%;width:2%;background:var(--amber,#F2A93B);transition:width .25s\"></div></div><p class=\"hint\" id=\"opMsg\" style=\"margin:0\">Fayl o'qilmoqda…</p><p class=\"hint\" style=\"margin:0\">Katta loyiha ("+fmtSize(size)+") — bir daqiqagacha vaqt olishi mumkin. Oynani yopmang.</p>",[]);
+ try{
+  set(3,'Fayl o\'qilmoqda'+(size?' ('+fmtSize(size)+')':'')+'…');
+  const ab=await f.arrayBuffer();set(14,'Ovozlar tayyorlanmoqda…');
+  await loadProjectBuffer(ab,f.name,h,(i,n)=>set(14+Math.round(85*i/Math.max(1,n)),i+' / '+n+' ovoz tayyor'));
+  if(document.getElementById('opBar'))closeModal();
+  return true;
+ }catch(e){
+  if(document.getElementById('opBar'))closeModal();
+  openModal('Loyihani ochib bo\'lmadi',"<p style=\"font-size:14px;margin:0\">«"+esc(nm)+"»: <b>"+esc((e&&e.message)||e||'noma\'lum xato')+"</b></p><p class=\"hint\" style=\"margin:0\">Joriy ish o'zgarmadi. Fayl buzilgan yoki boshqa dastur uni band qilgan bo'lishi mumkin — zaxira nusxalar: Hujjatlar / Sahna Ovozi / zaxira.</p>",[{label:'Yopish',cls:'primary',fn:()=>{}}]);
+  return false;
+ }finally{projOpening=false;}
+}
 async function openRecent(i){const all=await DB.all();const r=(all.__recent||[])[i];if(!r)return;
  if(!(await verifyPerm(r.handle,false))){toast('Faylga kirishga ruxsat berilmadi');return;}
  try{await openFile(await r.handle.getFile(),r.handle);addRecent(r.handle);}catch(e){toast('Fayl topilmadi — ko\'chirilgan yoki o\'chirilgan bo\'lishi mumkin');}}
@@ -4711,7 +4730,7 @@ function fmtDate(t){try{return new Date(t).toLocaleString(AZL(),{day:'2-digit',m
 function projCard(p,trash){
  return '<div class="pcard'+(proj.name===p.name&&!trash?' cur':'')+'">'+
   '<button type="button" class="popen" data-'+(trash?'trest':'popen')+'="'+esc(p.file)+'" aria-label="'+esc(p.name)+(trash?' — tiklash':' — ochish')+'">'+coverHtml(p)+
-  '<span class="pinfo"><span class="pname2">'+esc(p.name)+'</span><span class="psub">'+esc([p.title,p.act].filter(Boolean).join(' · ')||'—')+'</span><span class="psub">'+p.sounds+' o\'z ovozi · '+fmtSize(p.size)+' · '+fmtDate(p.mtime)+'</span></span></button>'+
+  '<span class="pinfo"><span class="pname2">'+esc(p.name)+(proj.name===p.name&&!trash?' <span style="font-size:11px;font-weight:700;color:var(--amber,#F2A93B)">● Ochiq'+(proj.dirty?' · saqlanmagan':'')+'</span>':'')+'</span><span class="psub">'+esc([p.title,p.act].filter(Boolean).join(' · ')||'—')+'</span><span class="psub">'+p.sounds+' o\'z ovozi · '+fmtSize(p.size)+' · '+fmtDate(p.mtime)+'</span></span></button>'+
   '<button type="button" class="ibtn pmore" data-'+(trash?'tmore':'pmore')+'="'+esc(p.file)+'" aria-label="'+esc(p.name)+' — amallar">⋯</button></div>';
 }
 function tplCard(t){return '<button type="button" class="tcard" data-tpl="'+t.id+'"><span class="tcolor" style="background:'+t.color+'"></span><span class="tname">'+esc(t.name)+'</span><span class="tdesc">'+esc(t.desc)+'</span></button>';}
@@ -5223,8 +5242,13 @@ async function createProject(tplId,name,title,act){
  renderProj();storeProj();logEvent('Yangi loyiha: '+proj.name+' (shablon: '+tplId+')');
 }
 async function openProjectFile(dir,file){
- try{const h=await dir.getFileHandle(file);await openFile(await h.getFile(),h);hideHub();}catch(e){toast('Ochib bo\'lmadi: '+(e.message||e));}
+ if(projOpening||openProjectFile._b)return;openProjectFile._b=1;
+ try{let h,f;try{h=await dir.getFileHandle(file);f=await h.getFile();}
+ catch(e){openModal('Loyiha topilmadi',"<p style=\"font-size:14px;margin:0\">«"+esc(file)+"» faylini o'qib bo'lmadi: "+esc(e&&e.message||e)+"</p><p class=\"hint\" style=\"margin:0\">Fayl ko'chirilgan yoki o'chirilgan bo'lishi mumkin.</p>",[{label:'Yopish',cls:'primary',fn:()=>{renderHub();}}]);return;}
+ if(await openFile(f,h))hideHub();
+ }finally{openProjectFile._b=0;}
 }
+function isCurProj(file){return !!(proj.handle&&proj.handle.name===file)||(!proj.handle&&proj.name===file.replace(/(\.sahna)?(\.zip)?$/i,''));}
 function projActions(file){
  const nm=file.replace(/(\.sahna)?(\.zip)?$/i,'');
  const body='<div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="btn" id="paOpen">Ochish</button><button type="button" class="btn" id="paRen">Nomini o\'zgartirish</button><button type="button" class="btn" id="paDup">Nusxa olish</button>'+(NATIVE?'<button type="button" class="btn" id="paShow">Papkada ko\'rsatish</button>':'')+'<button type="button" class="btn danger" id="paDel">Savatga tashlash</button></div>';
@@ -5257,7 +5281,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='hubEmpty')FS.run(async()=>{const L=[];for await (const [n] of FS.dirs.savat.entries())L.push(n);for(const n of L)await FS.dirs.savat.removeEntry(n);logEvent('Savat bo\'shatildi');}).then(()=>renderHub());
  else if(b.id==='hubAbout')aboutApp();
  else if(d.tpl)newProjectDialog(d.tpl);
- else if(d.popen)guardDirty(()=>openProjectFile(FS.dirs.loyihalar,d.popen));
+ else if(d.popen){if(projOpening){toast('Loyiha ochilmoqda — biroz kuting');return;}if(isCurProj(d.popen)){hideHub();return;}guardDirty(()=>openProjectFile(FS.dirs.loyihalar,d.popen));}
  else if(d.pmore)projActions(d.pmore);
  else if(d.trest)trashActions(d.trest);
  else if(d.tmore)trashActions(d.tmore);
