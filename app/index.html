@@ -3353,7 +3353,7 @@ setTimeout(linkCheck,2500);
    sahnadagi telefon (/kamera) unga jonli video va zal ovozini yuboradi. Hammasi 6 belgili xona kodi orqali (/api/remote).
    Ovoz va chiroq doim shu kompyuterdan chiqadi; internet uzilsa pult o'z holicha ishlayveradi. */
 const RM_API=(/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev';
-const RM_VER='1.26.2';
+const RM_VER='1.26.3';
 const RM={on:false,room:'',go:true,gen:0,ages:{},sent:'',postT:0,ack:'',err:false,last:''};
 try{const o=JSON.parse(localStorage.getItem('sahnaOvozi.rm')||'{}');RM.on=!!o.on;RM.room=/^[A-Z0-9]{6}$/.test(o.room||'')?o.room:'';RM.go=o.go!==false;}catch(e){}
 function rmSave(){try{localStorage.setItem('sahnaOvozi.rm',JSON.stringify({on:RM.on,room:RM.room,go:RM.go}));}catch(e){}}
@@ -4565,11 +4565,34 @@ async function openProject(){
  if(!ctx)return;
  if(IS_FRAME){pickFile(f=>openFile(f,null),'.sahna,.zip,.txt,application/zip,application/octet-stream,text/plain');return;}
  if('showOpenFilePicker' in window){
-  try{const [h]=await window.showOpenFilePicker({...(Store.mode==='folder'?{startIn:FS.dirs.loyihalar}:{}),types:FT,multiple:false});await openFile(await h.getFile(),h);addRecent(h);}catch(e){if(e&&e.name!=='AbortError')toast('Ochib bo\'lmadi: '+e.message);}
-  return;}
+  try{const [h]=await window.showOpenFilePicker({...(Store.mode==='folder'?{startIn:FS.dirs.loyihalar}:{}),types:FT,multiple:false});if(await openFile(await h.getFile(),h)){addRecent(h);return true;}}catch(e){if(e&&e.name!=='AbortError')toast('Ochib bo\'lmadi: '+openErrText(e));}
+  return false;}
  pickFile(f=>openFile(f,null),'.sahna,.zip,.txt,application/zip,application/octet-stream,text/plain');
 }
 let projOpening=false;
+// Katta faylni bo'laklab o'qish: Windows fayl band bo'lsa (antivirus, OneDrive sinxroni) Chrome «NotReadableError» beradi —
+// shu bo'lakni kutib, fayl tutqichidan yangidan olib qayta o'qiymiz. Bo'laklar jarayonni ham ko'rsatadi.
+async function readFileRobust(f,h,onp){
+ const total=+f.size||0;if(!total||typeof f.slice!=='function')return await f.arrayBuffer();
+ const out=new Uint8Array(total),CH=16*1048576;let pos=0,tries=0;
+ while(pos<total){
+  try{const u=new Uint8Array(await f.slice(pos,Math.min(total,pos+CH)).arrayBuffer());out.set(u,pos);pos+=u.byteLength;tries=0;if(onp)onp(pos,total);}
+  catch(e){
+   const nm=e&&e.name;if(++tries>5||!h||!(nm==='NotReadableError'||nm==='NotFoundError'||nm==='AbortError'))throw e;
+   if(onp)onp(pos,total,tries);await new Promise(r=>setTimeout(r,700*tries));
+   const nf=await h.getFile();if(+nf.size!==total)throw Object.assign(new Error('Fayl o\'qish paytida o\'zgardi — qayta urinib ko\'ring'),{name:'Changed'});f=nf;
+  }
+ }
+ return out.buffer;
+}
+function openErrText(e){
+ const n=e&&e.name;
+ if(n==='NotReadableError')return 'Windows faylni o\'qishga bermadi — u hozir boshqa dastur (antivirus, OneDrive sinxroni) tomonidan band yoki OneDrive\'da faqat bulutda turibdi.';
+ if(n==='NotAllowedError'||n==='SecurityError')return 'Brauzer bu faylni o\'qishga ruxsat bermadi.';
+ if(n==='NotFoundError')return 'Fayl topilmadi — ko\'chirilgan yoki o\'chirilgan.';
+ if(n==='RangeError'||/allocation|memory/i.test(String(e&&e.message)))return 'Kompyuter xotirasi yetmadi — boshqa dasturlarni yopib, qayta urinib ko\'ring.';
+ return (e&&e.message)||String(e||'noma\'lum xato');
+}
 // Loyihani ochish: katta loyihada jarayon ko'rinadi (o'qish → ovozlar), ikki marta bosish bloklanadi, xato bo'lsa sababi oynada.
 async function openFile(f,h){
  if(projOpening){toast('Loyiha ochilmoqda — biroz kuting');return false;}
@@ -4578,13 +4601,17 @@ async function openFile(f,h){
  if(size>5*1048576)openModal('Loyiha ochilmoqda',"<p style=\"font-size:15px;margin:0\"><b>"+esc(nm)+"</b></p><div style=\"height:10px;border-radius:6px;background:#22252C;overflow:hidden\"><div id=\"opBar\" style=\"height:100%;width:2%;background:var(--amber,#F2A93B);transition:width .25s\"></div></div><p class=\"hint\" id=\"opMsg\" style=\"margin:0\">Fayl o'qilmoqda…</p><p class=\"hint\" style=\"margin:0\">Katta loyiha ("+fmtSize(size)+") — bir daqiqagacha vaqt olishi mumkin. Oynani yopmang.</p>",[]);
  try{
   set(3,'Fayl o\'qilmoqda'+(size?' ('+fmtSize(size)+')':'')+'…');
-  const ab=await f.arrayBuffer();set(14,'Ovozlar tayyorlanmoqda…');
+  const ab=await readFileRobust(f,h,(got,tot,tr)=>set(3+Math.round(11*got/tot),(tr?'Fayl band — qayta urinish '+tr+'/5 · ':'Fayl o\'qilmoqda ')+fmtSize(got)+' / '+fmtSize(tot)));set(14,'Ovozlar tayyorlanmoqda…');
   await loadProjectBuffer(ab,f.name,h,(i,n)=>set(14+Math.round(85*i/Math.max(1,n)),i+' / '+n+' ovoz tayyor'));
   if(document.getElementById('opBar'))closeModal();
   return true;
  }catch(e){
   if(document.getElementById('opBar'))closeModal();
-  openModal('Loyihani ochib bo\'lmadi',"<p style=\"font-size:14px;margin:0\">«"+esc(nm)+"»: <b>"+esc((e&&e.message)||e||'noma\'lum xato')+"</b></p><p class=\"hint\" style=\"margin:0\">Joriy ish o'zgarmadi. Fayl buzilgan yoki boshqa dastur uni band qilgan bo'lishi mumkin — zaxira nusxalar: Hujjatlar / Sahna Ovozi / zaxira.</p>",[{label:'Yopish',cls:'primary',fn:()=>{}}]);
+  const rd=e&&e.name==='NotReadableError';
+  openModal('Loyihani ochib bo\'lmadi',"<p style=\"font-size:14px;margin:0\">«"+esc(nm)+"»: <b>"+esc(openErrText(e))+"</b></p>"+
+   (rd?"<p class=\"hint\" style=\"margin:0\">Nima qilish kerak: 1) bir necha soniya kutib qayta bosing; 2) Hujjatlar papkasi OneDrive bilan sinxronlansa — Explorer'da <b>Sahna Ovozi</b> papkasiga o'ng tugma → <b>«Har doim shu qurilmada saqlash»</b>; 3) yoki pastdagi «Faylni tanlab ochish».</p>":"")+
+   "<p class=\"hint\" style=\"margin:0\">Joriy ish o'zgarmadi. Zaxira nusxalar: Hujjatlar / Sahna Ovozi / zaxira.</p>",
+   [{label:'Yopish',fn:()=>{}},...(('showOpenFilePicker' in window)&&!IS_FRAME?[{label:'Faylni tanlab ochish',cls:'primary',fn:()=>{setTimeout(()=>openProject().then(ok=>{if(ok)hideHub();}),30);}}]:[{label:'OK',cls:'primary',fn:()=>{}}])]);
   return false;
  }finally{projOpening=false;}
 }
@@ -5273,7 +5300,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.hpage){hubPage=d.hpage;renderHub();}
  else if(b.id==='hubNew')newProjectDialog();
- else if(b.id==='hubOpen')guardDirty(()=>openProject().then(()=>{if(!proj.dirty)hideHub();}));
+ else if(b.id==='hubOpen')guardDirty(()=>openProject().then(ok=>{if(ok||(ok===undefined&&!proj.dirty))hideHub();}));
  else if(b.id==='hubCont')hideHub();
  else if(b.id==='hubDocs')azNative.openDocs();
  else if(b.id==='hubDb')dbMenu();

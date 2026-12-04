@@ -3,6 +3,14 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.26.3: Katta loyiha «The requested file could not be read» bilan ochilmay qolishi
+
+| Avval | Endi |
+|---|---|
+| 421 MB loyiha bir urinishda o'qilardi; Windows faylni bir lahza band qilsa (antivirus, OneDrive sinxroni) Chrome «NotReadableError» berib, ochish to'xtardi | Fayl 16 MB bo'laklab o'qiladi; bo'lak o'qilmasa — kutib, 5 martagacha qayta urinadi («Fayl band — qayta urinish 2/5») |
+| Xato inglizcha, tushunarsiz | O'zbekcha sabab + nima qilish kerakligi (OneDrive: «Har doim shu qurilmada saqlash») + **«Faylni tanlab ochish»** tugmasi |
+| «Loyihani ochish» muvaffaqiyatsiz bo'lsa ham Bosh sahifa yopilardi | Faqat muvaffaqiyatli ochilganda yopiladi |
+
 ## 1.26.2: Loyihaga kirish va chiqish — ishonchli va ko'rinadigan
 
 | Avval | Endi |
