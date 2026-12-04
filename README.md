@@ -3,6 +3,18 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.27.0: 📱 Telefon versiyasi — tik va yotiq ekran, SFX bitta ekranda
+
+| Avval | Endi |
+|---|---|
+| Hamma bo'limlar bitta uzun sahifada; telefon uni o'ngga ham surardi (yashirin kutubxona paneli sahifani kengaytirardi) | Sahifa ekranga aniq sig'adi; tepada **bo'limlar paneli**: Cue'lar · SFX · Sahna · Mikser · Hammasi |
+| Yotiq ekranda yuqori panel va GO ekranning yarmini egallar, SFX'dan faqat 2 tasi ko'rinardi, STOP chetdan chiqib ketardi | **Yotiq ekran = SFX pult**: 16 ta tugma **8×2** bo'lib butun ekranga sig'adi; yuqori panel ☰ ortida; ixcham pastki panel (‹ · GO · Atmosfera · Musiqa · Sahna · STOP) |
+| Tik ekranda SFX tugmalari sahifa bo'ylab cho'zilgan | **Tik ekran**: SFX **3 ustun** — 16 tugma bitta ekranda, nomlar 2 qatorda, ⏸ ■ ↻ har birida |
+| — | Tanlangan bo'lim tik va yotiq uchun alohida eslab qolinadi (yotiqda — SFX, tikda — Cue'lar); telefon burilganda avtomatik almashadi |
+| — | Yotiq «Cue'lar»: ro'yxat chapda, «Hozir sahnada» o'ngda; «Mikser»: mikser, dublaj, AZ VERB |
+
+To'liq eski ko'rinish: **Hammasi**. Kompyuter va planshet ko'rinishi o'zgarmagan.
+
 ## 1.26.3: Katta loyiha «The requested file could not be read» bilan ochilmay qolishi
 
 | Avval | Endi |

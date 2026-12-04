@@ -416,6 +416,57 @@ header #mpBox .mphead{display:none}
 .cswp.on{background:#5AC8B0;color:#062a23;border-color:#5AC8B0;box-shadow:0 0 12px rgba(90,200,176,.5)}.cswrow.playing .cswpick{border-color:#5AC8B0;background:rgba(90,200,176,.1)}.cswrow.playing .cswpick small::after{content:" · ▶ yangramoqda";color:#5AC8B0}
 .cswmsg{margin-top:8px;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.45}.cswmsg.warn{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.5);color:#ffb4b4}.cswmsg.ok{background:rgba(90,200,176,.1);border:1px solid #2F6B5F;color:#5AC8B0}.cswmsg[hidden]{display:none}
 .cswdel{color:#ff8a8d}.cswdel.arm{background:#7A1F23;color:#fff;border-color:#E5484D}.cswpick small{color:var(--muted);font-weight:500;font-size:11px}.cswp{width:50px;height:50px!important;font-size:16px}
+/* ===== TELEFON: zamonaviy bo'limlar (tik / yotiq) ===== */
+html,body{overflow-x:clip}#lib:not(.open){visibility:hidden}#lib{max-width:100vw}
+.phnav{display:none}
+body.tab.tab-phone .phnav{display:flex;position:sticky;top:0;z-index:30;gap:4px;padding:5px;margin:0 0 8px;background:rgba(14,15,18,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.phnav button{flex:1 1 0;min-width:0;min-height:42px;border:0;border-radius:10px;background:transparent;color:#9AA0A8;font-weight:700;font-size:13px;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.phnav button.on{background:#2a2113;color:var(--amber);box-shadow:inset 0 0 0 1px rgba(242,169,59,.45)}
+.phnav .phhdr{flex:0 0 42px;font-size:17px;color:var(--text)}
+body.tab.tab-phone.tab-port .phnav{gap:2px;padding:4px}body.tab.tab-phone.tab-port .phnav button{font-size:12.5px;padding:0 2px}body.tab.tab-phone.tab-port .phnav .phhdr{flex-basis:36px}
+body.tab.tab-phone.tab-port:not([data-ph="sfx"]) .phnav .phhdr{display:none}
+body.tab.tab-phone.ph-hdr .phnav .phhdr{background:#22252C}
+body.tab.tab-phone[data-ph="cue"] :is(#sfxPanel,.col-r,#voicesPanel){display:none!important}
+body.tab.tab-phone.tab-port[data-ph="cue"] .col-c{display:none!important}
+body.tab.tab-phone[data-ph="sfx"] :is(.col-l,#scenePanel,.col-r,#voicesPanel,#mpBox){display:none!important}
+body.tab.tab-phone[data-ph="scene"] :is(.col-l,#sfxPanel,.col-r,#mpBox){display:none!important}
+body.tab.tab-phone[data-ph="mix"] :is(.col-l,.col-c,#voicesPanel,#mpBox){display:none!important}
+body.tab.tab-phone:not([data-ph="all"]) :is(.col-c,.col-r){flex:1 1 100%!important}
+body.tab.tab-phone[data-ph="cue"].tab-port #cues{max-height:none}
+body.tab.tab-phone[data-ph="mix"] .col-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+body.tab.tab-phone.tab-land:not(.ph-hdr):not([data-ph="all"]) header,body.tab.tab-phone.tab-port[data-ph="sfx"]:not(.ph-hdr) header{display:none!important}
+body.tab.tab-phone.tab-land .phnav{padding:3px;margin-bottom:6px}
+body.tab.tab-phone.tab-land .phnav button{min-height:34px;font-size:12.5px}
+body.tab.tab-phone.tab-land{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+body.tab.tab-phone.tab-land #tabBar{padding:4px 8px calc(4px + env(safe-area-inset-bottom));gap:5px}
+body.tab.tab-phone.tab-land #tabBar button{min-height:46px;font-size:11.5px;padding:0 6px;min-width:0}
+body.tab.tab-phone.tab-land #tabBar [data-tb="atm"]{display:flex}
+body.tab.tab-phone.tab-land #tabBar .tbgo{flex:1 1 auto}
+body.tab.tab-phone.tab-land #tabBar .tbgo b{font-size:19px}body.tab.tab-phone.tab-land #tabBar .tbgo span{font-size:10px}
+body.tab.tab-phone.tab-land[data-ph="cue"] .col-l{flex:0 0 46%!important;max-height:calc(var(--tabvh,100dvh) - 112px)}
+body.tab.tab-phone.tab-land[data-ph="cue"] .col-c{flex:1 1 0!important}
+body.tab.tab-phone[data-ph="sfx"] #sfxPanel{padding:10px;gap:8px!important}
+body.tab.tab-phone[data-ph="sfx"] #sfxPanel>.between:last-child,body.tab.tab-phone[data-ph="sfx"]:not(.editing) #sbox{display:none}
+body.tab.tab-phone[data-ph="sfx"]:not(.editing) :is(#sfxPanel>.between:first-child,#nm_sfx){display:none}
+body.tab.tab-phone[data-ph="sfx"] .banks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
+body.tab.tab-phone[data-ph="sfx"] .banks::-webkit-scrollbar{display:none}
+body.tab.tab-phone[data-ph="sfx"] .banks .bank{flex:0 0 auto;min-height:32px;padding:0 12px;font-size:12.5px}
+body.tab.tab-phone.tab-land[data-ph="sfx"] .banks .bank{min-height:28px}
+body.tab.tab-phone.tab-land[data-ph="sfx"] #sfxPanel{padding:6px 8px;gap:6px!important}
+body.tab.tab-phone[data-ph="sfx"] .pads{height:var(--padsH,60vh);grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:7px}
+body.tab.tab-phone.tab-land[data-ph="sfx"] .pads{grid-template-columns:repeat(8,minmax(0,1fr))}
+body.tab.tab-phone[data-ph="sfx"] .pad{min-height:0}
+body.tab.tab-phone[data-ph="sfx"] .pad .hit{height:100%;min-height:0!important;padding:8px 8px 34px;border-radius:12px;gap:4px}
+body.tab.tab-phone[data-ph="sfx"] .pad .hit{justify-content:flex-start}
+body.tab.tab-phone[data-ph="sfx"] .pad .hit>.top{flex:0 0 auto;width:100%}
+body.tab.tab-phone[data-ph="sfx"] .pad .nm{flex:0 1 auto;min-height:1.15em;font-size:13px;line-height:1.15;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:normal;overflow-wrap:break-word;hyphens:auto;color:var(--text)}
+body.tab.tab-phone.tab-land[data-ph="sfx"] .pad .nm{font-size:12px}
+body.tab.tab-phone[data-ph="sfx"] .pad .hit>:is(.own,.muted){display:none}
+body.tab.tab-phone[data-ph="sfx"] .pad .own,body.tab.tab-phone[data-ph="sfx"] .pad .hit>.muted{font-size:10px}
+body.tab.tab-phone[data-ph="sfx"] .pctl{left:6px;bottom:6px;gap:3px}
+body.tab.tab-phone[data-ph="sfx"] .pctl button{width:26px;height:26px}
+body.tab.tab-phone[data-ph="sfx"]:not(.editing) .pad .up{display:none}
+body.tab.tab-phone[data-ph="sfx"] .pad.playing .hit{box-shadow:0 0 0 2px var(--teal) inset,0 0 18px rgba(79,195,181,.35)}
 .tabonly{display:none}body.tab .tabonly{display:block}
 /* telefon (eni < 600 px): ixcham pastki panel */
 body.tab.tab-phone{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
@@ -649,6 +700,7 @@ body.dnd-asset .pads{outline:2px dashed rgba(79,195,181,.45);outline-offset:6px;
     <button class="btn" id="libBtn" type="button" title="Ovozlar kutubxonasi (Ctrl+L)" aria-label="Ovozlar kutubxonasi"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1zM8 4h4v16H8zM14 5l3.5-1 3.5 15-3.5 1z"></path></svg><span class="libl">Kutubxona</span></button>
     <button class="btn panic" id="panicBtn" type="button" title="Hammasini to'xtatish">■ TO'XTATISH · Esc</button>
   </header>
+  <nav id="phNav" class="phnav" aria-label="Telefon: bo'limlar"><button type="button" class="phhdr" data-phh="1" aria-label="Yuqori panelni ko'rsatish / yashirish">☰</button><button type="button" data-ph="cue">Cue'lar</button><button type="button" data-ph="sfx">SFX</button><button type="button" data-ph="scene">Sahna</button><button type="button" data-ph="mix">Mikser</button><button type="button" data-ph="all">Hammasi</button></nav>
 
   <div id="editBar" class="warn">
     <b>TAHRIRLASH REJIMI</b>
@@ -674,7 +726,7 @@ body.dnd-asset .pads{outline:2px dashed rgba(79,195,181,.45);outline-offset:6px;
     </section>
 
     <div class="col-c">
-      <section class="panel" aria-label="Joriy sahna" style="display:flex;flex-direction:column;gap:14px">
+      <section class="panel" id="scenePanel" aria-label="Joriy sahna" style="display:flex;flex-direction:column;gap:14px">
         <div class="between" style="align-items:flex-start">
           <div style="display:flex;flex-direction:column;gap:4px">
             <span class="lbl" id="nowLbl">Hozir sahnada</span>
@@ -698,7 +750,7 @@ body.dnd-asset .pads{outline:2px dashed rgba(79,195,181,.45);outline-offset:6px;
         <div class="chips edit-only" id="sceneTools"></div>
       </section>
 
-      <section class="panel" aria-label="SFX tugmalari" style="display:flex;flex-direction:column;gap:12px">
+      <section class="panel" id="sfxPanel" aria-label="SFX tugmalari" style="display:flex;flex-direction:column;gap:12px">
         <div class="between"><h2>Tezkor effektlar (SFX)</h2><span style="display:flex;align-items:center;gap:12px"><span class="muted" style="font-size:12px">Oxirgi: <b style="color:var(--amber)" id="lastPad">—</b></span><span class="sfxfw" title="SFX'ni so'ndirish (Num 7) shu vaqt ichida silliq pasayib o'chadi"><span class="lbl">O'tish (fade) vaqti</span><span class="seg sm" id="sfxFadeSeg" role="group" aria-label="SFX so'ndirish fade vaqti"></span></span><button type="button" class="btn sm" id="sfxOff" title="Chalinayotgan barcha SFX tugmalarini (sfx va musiqa) so'ndirish · Num 7">■ SFX'ni so'ndirish<kbd class="nk">Num 7</kbd></button><button type="button" class="btn sm" id="sfxLock" aria-pressed="false"><svg class="lk-open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg><svg class="lk-closed" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lkt">Qulflash</span></button></span></div>
         <div class="nmbar" id="nm_sfx"></div>
         <div class="banks" id="banks" role="group" aria-label="SFX banklari"></div>
@@ -743,7 +795,7 @@ body.dnd-asset .pads{outline:2px dashed rgba(79,195,181,.45);outline-offset:6px;
     </div>
   </div>
 
-  <section class="panel" aria-label="Hozir yangrayapti" style="display:flex;flex-direction:column;gap:10px">
+  <section class="panel" id="voicesPanel" aria-label="Hozir yangrayapti" style="display:flex;flex-direction:column;gap:10px">
     <div class="between"><h2>Hozir yangrayapti</h2><span class="muted" style="font-size:12px" id="vCount">jim</span></div>
     <div class="voices" id="voices"></div>
   </section>
@@ -2225,7 +2277,24 @@ function tabApply(){
  const bar=$('#tabBar');if(bar)bar.hidden=!on;
  tabOrient();tabGoSync();if(on)tabWake();else tabWakeOff();
 }
-function tabOrient(){setTimeout(mpPlace,0);const z=(typeof uiZoom==='number'&&uiZoom>0)?uiZoom:1;document.documentElement.style.setProperty('--tabvh',(innerHeight/z)+'px');const p=innerHeight>innerWidth;document.body.classList.toggle('tab-phone',innerWidth/z<600||innerHeight/z<500);document.body.classList.toggle('tab-port',p);document.body.classList.toggle('tab-land',!p);}
+function tabOrient(){setTimeout(mpPlace,0);const z=(typeof uiZoom==='number'&&uiZoom>0)?uiZoom:1;document.documentElement.style.setProperty('--tabvh',(innerHeight/z)+'px');const p=innerHeight>innerWidth;document.body.classList.toggle('tab-phone',innerWidth/z<600||innerHeight/z<500);document.body.classList.toggle('tab-port',p);document.body.classList.toggle('tab-land',!p);const o=p?'port':'land';if(o!==phLastO){phLastO=o;phSet();}else padsFit();}
+/* telefon bo'limlari: tik va yotiq uchun alohida eslab qolinadi (yotiqda — SFX, tikda — Cue'lar) */
+var phLastO='';
+function phOrient(){return document.body.classList.contains('tab-land')?'land':'port';}
+function phSet(v,save){
+ const o=phOrient();
+ if(!v){try{v=localStorage.getItem('sahnaOvozi.ph.'+o);}catch(_){}v=v||(o==='land'?'sfx':'cue');}
+ document.body.dataset.ph=v;
+ document.querySelectorAll('#phNav [data-ph]').forEach(b=>{const on=b.dataset.ph===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+ if(save){try{localStorage.setItem('sahnaOvozi.ph.'+o,v);}catch(_){}window.scrollTo(0,0);}
+ padsFit();
+}
+function padsFit(){requestAnimationFrame(()=>{
+ const P=document.getElementById('pads');if(!P||!document.body.classList.contains('tab-phone'))return;
+ const z=(typeof uiZoom==='number'&&uiZoom>0)?uiZoom:1,tb=document.getElementById('tabBar');
+ const top=(P.getBoundingClientRect().top+scrollY)/z,tbh=tb&&!tb.hidden?tb.getBoundingClientRect().height/z:0;
+ document.documentElement.style.setProperty('--padsH',Math.max(120,Math.floor(innerHeight/z-top-tbh-10))+'px');
+});}
 function tabGoSync(){const s=$('#tbGoNext'),g=$('#goNext');if(s&&g)s.textContent=g.textContent.replace(/ · Probel$/,'').replace(/ · Space$/,'').replace(/ · Пробел$/,'');}
 /* ekran o'chib qolmasin — iOS/Android'da ekran o'chsa ovoz ham to'xtaydi */
 async function tabWake(){
@@ -2238,6 +2307,7 @@ function tabWakeUI(){const w=$('#tbWake');if(!w)return;const ok=!!TAB.wl;w.class
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tabWake();});
 addEventListener('resize',()=>{if(document.body.classList.contains('tab'))tabOrient();});
 addEventListener('orientationchange',()=>setTimeout(tabOrient,200));
+document.getElementById('phNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.phh){document.body.classList.toggle('ph-hdr');padsFit();return;}if(b.dataset.ph)phSet(b.dataset.ph,true);});
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('#tabBtn,#tabBar [data-tb]');if(!t)return;e.stopPropagation();
  if(t.id==='tabBtn'){const on=!document.body.classList.contains('tab');try{localStorage.setItem('sahnaOvozi.tab',on?'1':'0');}catch(_){}tabApply();toast(on?'📱 Planshet rejimi yoqildi':'Oddiy rejim');return;}
@@ -3353,7 +3423,7 @@ setTimeout(linkCheck,2500);
    sahnadagi telefon (/kamera) unga jonli video va zal ovozini yuboradi. Hammasi 6 belgili xona kodi orqali (/api/remote).
    Ovoz va chiroq doim shu kompyuterdan chiqadi; internet uzilsa pult o'z holicha ishlayveradi. */
 const RM_API=(/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev';
-const RM_VER='1.26.3';
+const RM_VER='1.27.0';
 const RM={on:false,room:'',go:true,gen:0,ages:{},sent:'',postT:0,ack:'',err:false,last:''};
 try{const o=JSON.parse(localStorage.getItem('sahnaOvozi.rm')||'{}');RM.on=!!o.on;RM.room=/^[A-Z0-9]{6}$/.test(o.room||'')?o.room:'';RM.go=o.go!==false;}catch(e){}
 function rmSave(){try{localStorage.setItem('sahnaOvozi.rm',JSON.stringify({on:RM.on,room:RM.room,go:RM.go}));}catch(e){}}
