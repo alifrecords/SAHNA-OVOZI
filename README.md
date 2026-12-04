@@ -3,6 +3,19 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.27.1: 📱 SFX tugmasiga o'z ovozini yuklash va kesish — telefonda ham
+
+Har bir SFX tugmasida **⋯** (telefon / planshet) — yoki tugmani **bosib turing** (0,5 s):
+
+| Menyu | Nima qiladi |
+|---|---|
+| 📂 O'z ovozimni yuklash | Telefon / kompyuterdan WAV, MP3, M4A, OGG → tugmaga qo'yiladi va **kesish oynasi darhol ochiladi** |
+| 🎵 Kutubxonadan tanlash | Tugma tanlanadi, kutubxona ochiladi (o'z ovozlar + Online SFX Bank → «→ SFX tugma N») |
+| ✂ Kesish va sozlash | To'lqin ustida boshi/oxirini barmoq bilan surish, ±1s / ±0.1 aniq sozlash, fade-in/out, «Parchani tinglash»; nom, rang, balandlik, loop |
+| ▶ Tinglash | Tugmani chalish |
+
+Oddiy bosish avvalgidek ovozni chaladi. Asl fayl o'zgarmaydi — kesish faqat tugma uchun. Tor ekranda «Boshi / Oxiri» tugmalari endi sig'adi.
+
 ## 1.27.0: 📱 Telefon versiyasi — tik va yotiq ekran, SFX bitta ekranda
 
 | Avval | Endi |

@@ -460,6 +460,16 @@ body.tab.tab-phone[data-ph="sfx"] .pctl{left:6px;bottom:6px;gap:3px}
 body.tab.tab-phone[data-ph="sfx"] .pctl button{width:26px;height:26px}
 body.tab.tab-phone[data-ph="sfx"]:not(.editing) .pad .up{display:none}
 body.tab.tab-phone[data-ph="sfx"] .pad.playing .hit{box-shadow:0 0 0 2px var(--teal) inset,0 0 18px rgba(79,195,181,.35)}
+/* SFX tugmasi menyusi (⋯ yoki bosib turish): ovoz yuklash, kutubxona, kesish */
+.pad .pmenu{display:none}
+body.tab .pad .pmenu{display:flex;position:absolute;top:6px;right:6px;width:36px;height:30px;border-radius:8px;border:1px solid var(--line2);background:#1d2026;color:var(--text);align-items:center;justify-content:center;font-size:18px;line-height:1;z-index:2;cursor:pointer}
+body.tab .pad .hit .key{visibility:hidden}
+body.tab .pad .hit{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body.tab.tab-phone[data-ph="sfx"] .pad .pmenu{width:30px;height:24px;top:5px;right:5px;font-size:15px}
+.pmlist{display:flex;flex-direction:column;gap:8px}
+.pmi{min-height:58px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left;font-size:15px;font-weight:700;padding:8px 14px;width:100%}
+.pmi small{font-size:12px;color:var(--muted);font-weight:500}
+@media (max-width:520px){.nudge{display:grid!important;grid-template-columns:44px repeat(2,minmax(0,1fr)) auto repeat(2,minmax(0,1fr));gap:4px!important;align-items:center}.nudge .btn.sm{min-width:0;padding:0 2px;font-size:12px;height:36px}.nudge b.mono{font-size:12px;text-align:center;padding:0 2px}}
 .tabonly{display:none}body.tab .tabonly{display:block}
 /* telefon (eni < 600 px): ixcham pastki panel */
 body.tab.tab-phone{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
@@ -3571,9 +3581,9 @@ function renderPads(){
  $('#banks').innerHTML=show.banks.map((b,i)=>'<button type="button" class="bank'+(i===bank?' on':'')+'" data-bank="'+i+'" aria-pressed="'+(i===bank)+'">'+esc(b.name)+'</button>').join('')+
   (editing?'<button type="button" class="bank" data-bedit="1">✎ Bankni tahrirlash</button><button type="button" class="bank" data-bnew="1">+ Yangi bank</button>':'');
  $('#pads').innerHTML=show.banks[bank].pads.map((p,i)=>{
-  if(!p)return '<div class="pad vacant" data-pad="'+i+'"><button type="button" class="hit" data-hit="'+i+'"><span class="top"><span class="cat" style="background:#3A3F48"></span><span class="key mono">'+KEYS[i][1]+'</span></span><span class="nm muted">Bo\'sh</span><span class="muted" style="font-size:10px">fayl yuklang yoki sudrang</span></button><button type="button" class="up" data-up="'+i+'" aria-label="'+KEYS[i][1]+' tugmasiga fayl yuklash">'+ICON_UP+'</button></div>';
+  if(!p)return '<div class="pad vacant" data-pad="'+i+'">'+'<button type="button" class="pmenu" data-pmenu="'+i+'" aria-label="'+KEYS[i][1]+' tugmasi: ovoz yuklash, kesish, sozlash">⋯</button>'+'<button type="button" class="hit" data-hit="'+i+'"><span class="top"><span class="cat" style="background:#3A3F48"></span><span class="key mono">'+KEYS[i][1]+'</span></span><span class="nm muted">Bo\'sh</span><span class="muted" style="font-size:10px">fayl yuklang yoki sudrang</span></button><button type="button" class="up" data-up="'+i+'" aria-label="'+KEYS[i][1]+' tugmasiga fayl yuklash">'+ICON_UP+'</button></div>';
   const own=META[p.a]&&(META[p.a].kind==='user'||overrides[p.a]);
-  return '<div class="pad" data-pad="'+i+'" draggable="'+(sfxLocked()?'false':'true')+'" data-dpad="'+i+'"><button type="button" class="hit" data-hit="'+i+'" aria-keyshortcuts="'+KEYS[i][1]+'"><span class="top"><span class="cat" style="background:'+(CAT[p.cat]||CAT.zarba)[0]+'"></span><span class="key mono">'+KEYS[i][1]+'</span></span><span class="nm">'+esc(padTitle(p))+''+'</span>'+(own?'<span class="own">o\'z fayli · '+fmt(p.trim?trimLen(p.trim):durOf(p.a))+(p.trim?' ✂':'')+'</span>':'<span class="muted" style="font-size:10px">'+(durOf(p.a)?fmt(p.trim?trimLen(p.trim):durOf(p.a))+(p.trim?' ✂':''):'fayl yo\'q')+'</span>')+'</button><span class="pctl"><button type="button" data-ppause="'+i+'" aria-label="'+esc(padTitle(p))+' — pauza / davom" title="Pauza / davom · Home (tanlangan tugma)">'+(pausedPads.has(p)?IC_PLAY:IC_PAUSE)+'</button><button type="button" data-pstop="'+i+'" aria-label="'+esc(padTitle(p))+' — to\'xtatish" title="To\'xtatish">'+IC_STOP+'</button><button type="button" class="lp'+(p.loop?' on':'')+'" data-ploop="'+i+'" aria-pressed="'+(p.loop?'true':'false')+'" aria-label="'+esc(padTitle(p))+' — takrorlash" title="Takrorlash (loop): '+(p.loop?'yoqiq':'o\'chiq')+'">'+IC_LOOP+'</button></span><span class="pg">'+(p.g?dbStr(p.g):'')+'</span>'+(p.ps?'<span class="pps" title="Nota siljishi">♪'+nmFmt(p.ps)+'</span>':'')+(p.verb&&p.verb.on?'<span class="pv" title="AZ VERB yoqiq">R</span>':'')+'<button type="button" class="up" data-up="'+i+'" aria-label="'+esc(padTitle(p))+' uchun o\'z faylingizni yuklash">'+ICON_UP+'</button></div>';}).join('');
+  return '<div class="pad" data-pad="'+i+'" draggable="'+(sfxLocked()||document.body.classList.contains('tab-phone')?'false':'true')+'" data-dpad="'+i+'">'+'<button type="button" class="pmenu" data-pmenu="'+i+'" aria-label="'+KEYS[i][1]+' tugmasi: ovoz yuklash, kesish, sozlash">⋯</button>'+'<button type="button" class="hit" data-hit="'+i+'" aria-keyshortcuts="'+KEYS[i][1]+'"><span class="top"><span class="cat" style="background:'+(CAT[p.cat]||CAT.zarba)[0]+'"></span><span class="key mono">'+KEYS[i][1]+'</span></span><span class="nm">'+esc(padTitle(p))+''+'</span>'+(own?'<span class="own">o\'z fayli · '+fmt(p.trim?trimLen(p.trim):durOf(p.a))+(p.trim?' ✂':'')+'</span>':'<span class="muted" style="font-size:10px">'+(durOf(p.a)?fmt(p.trim?trimLen(p.trim):durOf(p.a))+(p.trim?' ✂':''):'fayl yo\'q')+'</span>')+'</button><span class="pctl"><button type="button" data-ppause="'+i+'" aria-label="'+esc(padTitle(p))+' — pauza / davom" title="Pauza / davom · Home (tanlangan tugma)">'+(pausedPads.has(p)?IC_PLAY:IC_PAUSE)+'</button><button type="button" data-pstop="'+i+'" aria-label="'+esc(padTitle(p))+' — to\'xtatish" title="To\'xtatish">'+IC_STOP+'</button><button type="button" class="lp'+(p.loop?' on':'')+'" data-ploop="'+i+'" aria-pressed="'+(p.loop?'true':'false')+'" aria-label="'+esc(padTitle(p))+' — takrorlash" title="Takrorlash (loop): '+(p.loop?'yoqiq':'o\'chiq')+'">'+IC_LOOP+'</button></span><span class="pg">'+(p.g?dbStr(p.g):'')+'</span>'+(p.ps?'<span class="pps" title="Nota siljishi">♪'+nmFmt(p.ps)+'</span>':'')+(p.verb&&p.verb.on?'<span class="pv" title="AZ VERB yoqiq">R</span>':'')+'<button type="button" class="up" data-up="'+i+'" aria-label="'+esc(padTitle(p))+' uchun o\'z faylingizni yuklash">'+ICON_UP+'</button></div>';}).join('');
  renderPadStates();document.querySelectorAll('.pad').forEach(el=>el.classList.toggle('sel',+el.dataset.pad===selPad));renderSB();nmRender('sfx');
 }
 function renderPadStates(){const b=show.banks[bank];if(!b)return;document.querySelectorAll('.pad').forEach(el=>{const p=b.pads[+el.dataset.pad];el.classList.toggle('playing',!!p&&voices.some(v=>v.ref===p.a&&!v.stopping&&!v.preview));const ps=!!p&&pausedPads.has(p);el.classList.toggle('paused',ps);const bt=el.querySelector('[data-ppause]');if(bt&&bt.dataset.st!==String(ps)){bt.dataset.st=ps;bt.innerHTML=ps?IC_PLAY:IC_PAUSE;}});}
@@ -3587,6 +3597,34 @@ function hitPad(i){
  $('#lastPad').textContent=padTitle(p);logEvent('SFX '+KEYS[i][1]+' · '+padTitle(p));
  const el=document.querySelector('.pad[data-pad="'+i+'"]');if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),140);}
 }
+// Telefon / planshet: SFX tugmasi menyusi — ⋯ tugmasi yoki tugmani bosib turish (0,55 s)
+function padMenu(i){
+ const b=show.banks[bank];if(!b)return;const p=b.pads[i];const k=KEYS[i][1];
+ const body='<div class="pmlist">'+
+  '<button type="button" class="btn pmi" id="pmUp">📂 O\'z ovozimni yuklash<small>Telefon yoki kompyuterdan: WAV, MP3, M4A, OGG — yuklangach kesish oynasi ochiladi</small></button>'+
+  '<button type="button" class="btn pmi" id="pmLib">🎵 Kutubxonadan tanlash<small>O\'z ovozlaringiz va Online SFX Bank — «→ SFX tugma '+esc(k)+'»</small></button>'+
+  (p?'<button type="button" class="btn pmi" id="pmTrim">✂ Kesish va sozlash<small>Boshi va oxirini belgilash, nom, rang, balandlik, loop</small></button>':'')+
+  (p?'<button type="button" class="btn pmi" id="pmPlay">▶ Tinglash<small>'+esc(padTitle(p))+'</small></button>':'')+
+ '</div>';
+ openModal('SFX '+k+' · '+(p?padTitle(p):'bo\'sh tugma'),body,[{label:'Yopish',fn:()=>{}}],{click:(e,bt)=>{
+  if(bt.id==='pmPlay'){hitPad(i);return;}
+  if(sfxLocked()){closeModal();lockToast();return;}
+  if(bt.id==='pmUp'){closeModal();pickFile(async f=>{await padUpload(i,f);if(show.banks[bank]&&show.banks[bank].pads[i])editPad(i);});}
+  else if(bt.id==='pmTrim'){closeModal();editPad(i);}
+  else if(bt.id==='pmLib'){closeModal();selPad=i;document.querySelectorAll('.pad').forEach(el=>el.classList.toggle('sel',+el.dataset.pad===selPad));try{renderSB();}catch(_){}$('#libBtn').click();}
+ }});
+}
+var padLP=0;
+(()=>{const P=document.getElementById('pads');if(!P)return;let t=null,sx=0,sy=0;
+ const cancel=()=>{clearTimeout(t);t=null;};
+ P.addEventListener('pointerdown',e=>{padLP=0;if(e.pointerType==='mouse')return;const h=e.target.closest('[data-hit]');if(!h)return;sx=e.clientX;sy=e.clientY;cancel();
+  t=setTimeout(()=>{t=null;padLP=1;try{if(navigator.vibrate)navigator.vibrate(15);}catch(_){}padMenu(+h.dataset.hit);},550);});
+ P.addEventListener('pointerup',cancel);P.addEventListener('pointercancel',cancel);
+ document.addEventListener('pointerup',()=>{if(padLP)setTimeout(()=>{padLP=0;},450);},true);
+ P.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel();});
+ P.addEventListener('contextmenu',e=>{if(document.body.classList.contains('tab')&&e.target.closest('[data-hit]'))e.preventDefault();});
+ document.addEventListener('click',e=>{if(padLP){padLP=0;e.stopPropagation();e.preventDefault();}},true);
+})();
 async function padUpload(i,file){
  const id=await addUserAsset(file);if(!id)return;const b=show.banks[bank];const old=b.pads[i];
  b.pads[i]={a:id,cat:old?old.cat:'zarba',t:old?old.t:0,loop:old?old.loop:0,title:'',g:0};saveShow();renderPads();
@@ -4989,6 +5027,7 @@ document.addEventListener('click',e=>{
  else if(d.ploop!=null){selectPad(+d.ploop);padLoopToggle(+d.ploop);}
  else if(d.ppause!=null){selectPad(+d.ppause);padPause(+d.ppause);}
  else if(d.pstop!=null){selectPad(+d.pstop);padStop(+d.pstop);}
+ else if(d.pmenu!=null)padMenu(+d.pmenu);
  else if(d.hit!=null)hitPad(+d.hit);
  else if(d.up!=null){if(sfxLocked()){lockToast();return;}const i=+d.up;pickFile(f=>padUpload(i,f));}
  else if(d.bank!=null){bank=+d.bank;renderPads();}
