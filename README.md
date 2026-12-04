@@ -3,6 +3,14 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.27.2: 📱 SFX tugmasida ⤒ Import tugmasi; nomlar tugmalar ostida qolmaydi
+
+| Avval | Endi |
+|---|---|
+| Telefonda ⏸ ■ ↻ qatori; o'z ovozini yuklash faqat menyu orqali | Qatorda 4-tugma — **⤒ Import** (sariq): fayl tanlanadi → tugmaga qo'yiladi → **kesish oynasi darhol ochiladi** |
+| Kichik ekranda (360 px) nom (masalan «Ot tuyog'i») boshqaruv tugmalari ostida qolib ketardi | Nom 2 qatorda tepada, rang belgisi burchakda; boshqaruv qatori tugma eniga teng bo'linadi — hech narsa ustma-ust tushmaydi |
+| | Kesish / sozlash menyusi: tugmani **bosib turing**; birinchi marta qisqa eslatma chiqadi |
+
 ## 1.27.1: 📱 SFX tugmasiga o'z ovozini yuklash va kesish — telefonda ham
 
 Har bir SFX tugmasida **⋯** (telefon / planshet) — yoki tugmani **bosib turing** (0,5 s):
