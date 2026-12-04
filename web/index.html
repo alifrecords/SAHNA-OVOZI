@@ -449,7 +449,16 @@ body.tab.tab-phone.tab-land[data-ph="cue"] .col-l{flex:0 0 46%!important;max-hei
 body.tab.tab-phone.tab-land[data-ph="cue"] .col-c{flex:1 1 0!important}
 body.tab.tab-phone[data-ph="sfx"] #sfxPanel{padding:10px;gap:8px!important}
 body.tab.tab-phone[data-ph="sfx"] #sfxPanel>.between:last-child,body.tab.tab-phone[data-ph="sfx"]:not(.editing) #sbox{display:none}
-body.tab.tab-phone[data-ph="sfx"]:not(.editing) :is(#sfxPanel>.between:first-child,#nm_sfx){display:none}
+body.tab.tab-phone[data-ph="sfx"]:not(.editing) #nm_sfx{display:none}
+body.tab.tab-phone[data-ph="sfx"] #sfxPanel{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}
+body.tab.tab-phone[data-ph="sfx"] #sfxPanel>*{grid-column:1/-1}
+body.tab.tab-phone[data-ph="sfx"] #banks{grid-column:1;grid-row:1;min-width:0}
+body.tab.tab-phone[data-ph="sfx"] #sfxPanel>.between:first-child{grid-column:2;grid-row:1;min-width:0;gap:6px;flex-wrap:nowrap}
+body.tab.tab-phone[data-ph="sfx"] #sfxPanel>.between:first-child>h2,body.tab.tab-phone[data-ph="sfx"] #sfxPanel>.between:first-child>span>.muted,body.tab.tab-phone[data-ph="sfx"] .sfxfw,body.tab.tab-phone[data-ph="sfx"] #sfxPanel .nk,body.tab.tab-phone.tab-port[data-ph="sfx"] #sfxOff{display:none!important}
+body.tab.tab-phone[data-ph="sfx"] #sfxPanel>.between:first-child>span{gap:6px!important;flex-wrap:nowrap}
+body.tab.tab-phone[data-ph="sfx"] #sfxLock{min-height:32px;padding:0 10px;flex:0 0 auto;font-weight:700;white-space:nowrap}
+body.tab.tab-phone[data-ph="sfx"] #sfxLock.on{background:#2a2113;color:var(--amber);border-color:rgba(242,169,59,.6)}
+body.tab.tab-phone[data-ph="sfx"] #sfxOff{min-height:32px;flex:0 0 auto;white-space:nowrap}
 body.tab.tab-phone[data-ph="sfx"] .banks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
 body.tab.tab-phone[data-ph="sfx"] .banks::-webkit-scrollbar{display:none}
 body.tab.tab-phone[data-ph="sfx"] .banks .bank{flex:0 0 auto;min-height:32px;padding:0 12px;font-size:12.5px}
@@ -3448,7 +3457,7 @@ setTimeout(linkCheck,2500);
    sahnadagi telefon (/kamera) unga jonli video va zal ovozini yuboradi. Hammasi 6 belgili xona kodi orqali (/api/remote).
    Ovoz va chiroq doim shu kompyuterdan chiqadi; internet uzilsa pult o'z holicha ishlayveradi. */
 const RM_API=(/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev';
-const RM_VER='1.27.3';
+const RM_VER='1.27.4';
 const RM={on:false,room:'',go:true,gen:0,ages:{},sent:'',postT:0,ack:'',err:false,last:''};
 try{const o=JSON.parse(localStorage.getItem('sahnaOvozi.rm')||'{}');RM.on=!!o.on;RM.room=/^[A-Z0-9]{6}$/.test(o.room||'')?o.room:'';RM.go=o.go!==false;}catch(e){}
 function rmSave(){try{localStorage.setItem('sahnaOvozi.rm',JSON.stringify({on:RM.on,room:RM.room,go:RM.go}));}catch(e){}}

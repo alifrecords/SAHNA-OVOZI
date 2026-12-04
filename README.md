@@ -3,6 +3,14 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.27.4: 📱 Telefon SFX — 🔒 Qulflash / ochish qaytdi
+
+| Avval | Endi |
+|---|---|
+| Telefonning SFX bo'limida qulf tugmasi ko'rinmasdi (sarlavha qatori bilan birga yashirilgan edi) | **🔒 Qulflash / Qulflangan** bank tugmalari qatorining o'ng tomonida — tik va yotiq ekranda |
+| | Yotiq ekranda yonida **■ SFX'ni so'ndirish** ham bor; fade vaqti — «Hammasi» ko'rinishida |
+| | Qulflanganda ⤒ Import, kesish va almashtirish bloklanadi (chalish ishlayveradi) |
+
 ## 1.27.3: 📱 O'rnatilgan ilova (telefon / planshet) yangi versiyani o'zi taklif qiladi
 
 | Avval | Endi |
