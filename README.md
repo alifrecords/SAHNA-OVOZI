@@ -3,6 +3,16 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.27.3: 📱 O'rnatilgan ilova (telefon / planshet) yangi versiyani o'zi taklif qiladi
+
+| Avval | Endi |
+|---|---|
+| Yangi versiya chiqsa «Ctrl+F5 bosing» degan xabar — telefonda bunday tugma yo'q | Telefon / planshet / o'rnatilgan ilovada **«Yangi versiya: X»** oynasi: **Yangilash** yoki **Keyinroq** |
+| Tekshiruv har 10 daqiqada | Ilova fondan qaytganda ham darhol tekshiradi |
+| | Ovoz chalinayotgan bo'lsa oyna chiqmaydi — spektakl bo'linmaydi; ovoz to'xtagach taklif qilinadi |
+
+Ilova har ochilganda (internet bo'lsa) baribir eng yangi versiyani yuklaydi; internet bo'lmasa — oxirgi saqlangan versiya ishlaydi.
+
 ## 1.27.2: 📱 SFX tugmasida ⤒ Import tugmasi; nomlar tugmalar ostida qolmaydi
 
 | Avval | Endi |
