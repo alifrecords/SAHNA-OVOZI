@@ -3455,7 +3455,7 @@ setTimeout(linkCheck,2500);
    sahnadagi telefon (/kamera) unga jonli video va zal ovozini yuboradi. Hammasi 6 belgili xona kodi orqali (/api/remote).
    Ovoz va chiroq doim shu kompyuterdan chiqadi; internet uzilsa pult o'z holicha ishlayveradi. */
 const RM_API=(/^https?:$/.test(location.protocol)&&/pages\.dev$/.test(location.hostname))?location.origin:'https://sahna-ovozi.pages.dev';
-const RM_VER='1.27.4';
+const RM_VER='1.28.0';
 const RM={on:false,room:'',go:true,gen:0,ages:{},sent:'',postT:0,ack:'',err:false,last:''};
 try{const o=JSON.parse(localStorage.getItem('sahnaOvozi.rm')||'{}');RM.on=!!o.on;RM.room=/^[A-Z0-9]{6}$/.test(o.room||'')?o.room:'';RM.go=o.go!==false;}catch(e){}
 function rmSave(){try{localStorage.setItem('sahnaOvozi.rm',JSON.stringify({on:RM.on,room:RM.room,go:RM.go}));}catch(e){}}
@@ -4510,24 +4510,73 @@ function updateDbBadge(){
 window.addEventListener('online',()=>{updateDbBadge();toast('Internet tiklandi');});
 window.addEventListener('offline',()=>{updateDbBadge();toast('Internet uzildi — pult oflayn ishlashda davom etadi');});
 
-async function hydrate(saved){
- // joriy o'z fayllarni tozalab, berilgan bazadan tiklash
- for(const id of Object.keys(META))if(META[id].kind==='user'){delete META[id];delete buffers[id];}
- for(const id of Object.keys(overrides)){delete overrides[id];if(origBuffers[id])buffers[id]=origBuffers[id];else delete buffers[id];}
- let n=0;
- for(const id in saved){
-  if(id.indexOf('__')===0)continue;const s=saved[id];if(!s||!s.data)continue;
-  try{const buf=await decode(s.data.slice(0));
-   if(id.indexOf('u_')===0){META[id]={kind:'user',title:s.title||s.name,file:s.name,loop:false,gain:0,dur:buf.duration,group:s.group||null};buffers[id]=buf;n++;}
-   else if(META[id]){buffers[id]=buf;overrides[id]={name:s.name};n++;}}catch(e){}
- }
+/* Tezkor kirish: ishga tushganda faqat loyiha boshi (cue, banklar, mikser) o'qiladi — ovozlar EMAS.
+   Ovozlar faqat shu loyiha tanlanganda (hub'dan pultga o'tishda) va faqat loyihada ishlatilganlari darhol;
+   qolgan kutubxona fayllari orqa fonda. Boshqa loyiha ochilsa, eski bazaga vaqt sarflanmaydi. */
+const BASE={pending:false,gen:0,keys:null,fg:null,bg:null};
+function baseDrop(){BASE.gen++;BASE.pending=false;}
+function applySaved(id,s,buf){
+ if(id.indexOf('u_')===0){META[id]={kind:'user',title:s.title||s.name,file:s.name,loop:false,gain:0,dur:buf.duration,group:s.group||null};buffers[id]=buf;return 1;}
+ if(META[id]){buffers[id]=buf;overrides[id]={name:s.name};return 1;}return 0;
+}
+async function storeKeys(){
+ if(Store.mode==='folder')return Object.keys((FS.index&&FS.index.assets)||{});
+ return new Promise(res=>{const out=[];try{if(!DB.db)return res(out);const rq=DB.db.transaction('files').objectStore('files').openKeyCursor();rq.onsuccess=()=>{const c=rq.result;if(c){const k=String(c.key);if(k.indexOf('__')!==0)out.push(k);c.continue();}else res(out);};rq.onerror=()=>res(out);}catch(e){res(out);}});
+}
+async function storeGet(k){
+ if(Store.mode==='folder'){const a=FS.index.assets[k];if(!a)return null;const f=await (await FS.dirs.ovozlar.getFileHandle(a.file)).getFile();return {name:a.name,title:a.title,group:a.group||null,data:await f.arrayBuffer()};}
+ return DB.get(k);
+}
+async function storeHead(){
+ const out={};
+ if(Store.mode==='folder'){const ip=await DB.get('__proj');if(FS.state.show)out.__show=FS.state.show;out.__proj=Object.assign({},ip||{},FS.state.proj||{});if(FS.state.proj&&ip&&ip.handle&&!out.__proj.handle)out.__proj.handle=ip.handle;}
+ else{out.__show=await DB.get('__show');out.__proj=await DB.get('__proj');}
+ return out;
+}
+async function poolRun(list,conc,fn){let i=0;const w=async()=>{while(i<list.length){const k=list[i++];await fn(k);}};await Promise.all(Array.from({length:Math.max(1,Math.min(conc,list.length))},w));}
+async function baseLoad(keys,g,conc,onp){let d=0;await poolRun(keys,conc,async k=>{if(BASE.gen!==g)return;try{const sv=await storeGet(k);if(sv&&sv.data&&BASE.gen===g){const buf=await decode(sv.data.slice(0));if(BASE.gen===g)applySaved(k,sv,buf);}}catch(e){}d++;if(onp)onp(d,keys.length);});}
+function baseRestore(){
+ if(!BASE.pending)return Promise.resolve(true);
+ if(BASE.fg)return BASE.fg;
+ const g=BASE.gen;let big=false;
+ BASE.fg=(async()=>{try{
+  const keys=await storeKeys();BASE.keys=keys.slice();
+  const sj=JSON.stringify(show),need=[],rest=[];keys.forEach(k=>(sj.indexOf('"'+k+'"')>=0?need:rest).push(k));
+  big=need.length>2;
+  if(big)openModal('Loyiha tiklanmoqda',"<p style=\"font-size:15px;margin:0\"><b>"+esc(proj.name)+"</b></p><div style=\"height:10px;border-radius:6px;background:#22252C;overflow:hidden\"><div id=\"brBar\" style=\"height:100%;width:2%;background:var(--amber,#F2A93B);transition:width .2s\"></div></div><p class=\"hint\" id=\"brMsg\" style=\"margin:0\">Faqat shu spektakl ovozlari tayyorlanmoqda…</p>",[]);
+  await baseLoad(need,g,4,(d,n)=>{const b=document.getElementById('brBar'),m=document.getElementById('brMsg');if(b)b.style.width=Math.max(2,Math.round(100*d/n))+'%';if(m)m.textContent=d+' / '+n+' ovoz tayyor';});
+  if(big&&document.getElementById('brBar'))closeModal();
+  if(BASE.gen!==g)return false;
+  BASE.pending=false;renderAll();renderVoices();
+  if(rest.length)BASE.bg=baseLoad(rest,g,2).then(()=>{if(BASE.gen===g){BASE.keys=null;renderLib();renderVoices();}}).finally(()=>{BASE.bg=null;});
+  else BASE.keys=null;
+  logEvent('Loyiha bazadan tiklandi: '+proj.name+' · '+need.length+' ta ovoz'+(rest.length?' (+'+rest.length+' kutubxonada, orqa fonda)':''));
+  return true;
+ }catch(e){if(big&&document.getElementById('brBar'))closeModal();toast('Loyihani tiklab bo\'lmadi: '+(e&&e.message||e));return false;}
+ finally{BASE.fg=null;}})();
+ return BASE.fg;
+}
+async function baseAll(){if(BASE.pending)await baseRestore();if(BASE.bg)await BASE.bg;}
+function hydrateHead(saved){
  let raw=saved.__show;if(!raw&&Store.mode!=='folder'){try{raw=localStorage.getItem('sahnaOvozi.show');}catch(e){}}
  if(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;if(validShow(o))show=normShow(o);}catch(e){}}
+ return (async()=>{
  if(saved.__proj){const P=saved.__proj;proj.name=P.name||proj.name;proj.handle=P.handle||null;proj.dirty=!!P.dirty;
   if(NATIVE&&P.pathAbs)proj.handle=nFile(null,P.pathAbs.split(/[\\/]/).pop(),P.pathAbs);
   else if(NATIVE&&P.pathRel)proj.handle=nFile(P.pathRel,P.pathRel.split('/').pop());
   else if(Store.mode==='folder'&&P.pathRel&&FS.root){try{const parts=P.pathRel.split('/');let d=FS.root;for(const x of parts.slice(0,-1))d=await d.getDirectoryHandle(x);proj.handle=await d.getFileHandle(parts.pop());}catch(e){}}}
  normShow(show);bank=0;cur=-1;next=0;scene=null;restorePos();
+ })();
+}
+async function hydrate(saved){
+ // joriy o'z fayllarni tozalab, berilgan bazadan to'liq tiklash
+ baseDrop();BASE.keys=null;
+ for(const id of Object.keys(META))if(META[id].kind==='user'){delete META[id];delete buffers[id];}
+ for(const id of Object.keys(overrides)){delete overrides[id];if(origBuffers[id])buffers[id]=origBuffers[id];else delete buffers[id];}
+ let n=0;
+ const ids=Object.keys(saved).filter(id=>id.indexOf('__')!==0&&saved[id]&&saved[id].data);
+ await poolRun(ids,4,async id=>{const s=saved[id];try{const buf=await decode(s.data.slice(0));n+=applySaved(id,s,buf);}catch(e){}});
+ await hydrateHead(saved);
  return n;
 }
 async function connectFolder(root,choice){
@@ -4618,7 +4667,7 @@ function usedAssets(){
  return [...ids].filter(id=>META[id]&&(META[id].kind==='user'||overrides[id]));
 }
 async function buildProject(){
- const saved=await Store.all();const files=[],list=[];
+ await baseAll();const saved=await Store.all();const files=[],list=[];
  for(const id of usedAssets()){const sv=saved[id];if(!sv||!sv.data)continue;const ext=((sv.name||'').match(/\.([a-z0-9]{2,4})$/i)||[0,'bin'])[1].toLowerCase();
   const path='audio/'+id+'.'+ext;list.push({id,kind:META[id].kind==='user'?'user':'override',title:META[id].title,group:META[id].group||null,name:sv.name,path});files.push({name:path,data:new Uint8Array(sv.data)});}
  const head={app:'Sahna Ovozi',brand:'Azimxodjayev Music',format:'sahna-zip',version:2,saved:new Date().toISOString(),name:proj.name,show,assets:list};
@@ -4639,13 +4688,14 @@ async function applyProjectHead(head,getData,name,handle,prog){
  if(!validShow(head.show))throw new Error('Loyiha ichidagi ma\'lumot buzilgan');
  panic();projLoading=true;
  try{
-  for(const id of Object.keys(overrides)){if(!head.assets.some(a=>a.id===id)){delete overrides[id];Store.del(id);if(origBuffers[id])buffers[id]=origBuffers[id];else delete buffers[id];}}
+  baseDrop();const old=new Set(Object.keys(overrides));if(BASE.keys)BASE.keys.forEach(k=>{if(k.indexOf('u_')!==0&&META[k])old.add(k);});BASE.keys=null;
+  for(const id of old){if(!head.assets.some(a=>a.id===id)){delete overrides[id];Store.del(id);if(origBuffers[id])buffers[id]=origBuffers[id];else delete buffers[id];}}
   let bad=0,done=0;if(prog)prog(0,head.assets.length);
-  for(const a of head.assets){
+  await poolRun(head.assets,4,async a=>{
    try{const data=getData(a);const buf=await decode(data.slice(0));buffers[a.id]=buf;
     if(a.kind==='user'){META[a.id]={kind:'user',title:a.title,file:a.name,loop:false,gain:0,dur:buf.duration,group:a.group||null};Store.put(a.id,{name:a.name,title:a.title,data,group:a.group||null});}
     else if(META[a.id]){overrides[a.id]={name:a.name};Store.put(a.id,{name:a.name,data});}}catch(e){bad++;}
-   done++;if(prog)prog(done,head.assets.length);}
+   done++;if(prog)prog(done,head.assets.length);});
   show=normShow(head.show);bank=0;cur=-1;next=0;scene=null;restorePos();
   const s=JSON.stringify(show);try{localStorage.setItem('sahnaOvozi.show',s);}catch(e){}Store.put('__show',s);
   applyMix();renderAll();
@@ -4659,6 +4709,7 @@ async function addRecent(h){if(!h)return;const all=await DB.all();let r=(all.__r
 const FT=[{description:'Sahna Ovozi loyihasi',accept:{'application/x-sahna-ovozi':['.sahna'],'application/zip':['.zip']}}];
 async function saveProject(as,opt){
  if(!ctx)return;const silent=opt&&opt.silent;
+ if(silent&&(BASE.pending||BASE.fg))return; // loyiha hali tanlanmagan — avtosaqlash kutadi
  if(!silent)toast('Saqlanmoqda…');
  // Fayl va yozish ruxsati og'ir yig'ishdan OLDIN olinadi: brauzer ruxsat/oynani faqat tugma bosilgan zahoti beradi,
  // katta loyiha (yuzlab MB) yig'ilib bo'lguncha bu imkoniyat tugab qoladi va saqlash jim to'xtardi.
@@ -4755,7 +4806,7 @@ async function openFile(f,h){
 async function openRecent(i){const all=await DB.all();const r=(all.__recent||[])[i];if(!r)return;
  if(!(await verifyPerm(r.handle,false))){toast('Faylga kirishga ruxsat berilmadi');return;}
  try{await openFile(await r.handle.getFile(),r.handle);addRecent(r.handle);}catch(e){toast('Fayl topilmadi — ko\'chirilgan yoki o\'chirilgan bo\'lishi mumkin');}}
-function newProject(demo){if(window.CLOUD_LOADED)CLOUD_LOADED(null);panic();projLoading=true;
+function newProject(demo){if(window.CLOUD_LOADED)CLOUD_LOADED(null);baseDrop();panic();projLoading=true;
  show=demo?clone(DEFAULT_SHOW):normShow({v:1,title:'Yangi spektakl',act:'1-parda',cues:[],scenes:{},banks:[{name:'A · Asosiy',pads:Array(16).fill(null)}],mix:{},dubfx:{preset:'clean',amount:.6},fade:3});
  normShow(show);bank=0;cur=-1;next=0;const s=JSON.stringify(show);try{localStorage.setItem('sahnaOvozi.show',s);}catch(e){}Store.put('__show',s);
  applyMix();renderAll();projLoading=false;proj.name='Nomsiz loyiha';proj.handle=null;proj.dirty=false;renderProj();storeProj();
@@ -5383,7 +5434,7 @@ const CLOUD=(()=>{
 
 window.LIC_OPEN=()=>{if(modalOpen())closeModal();setTimeout(()=>LIC.open(),30);};
 function proOnly(what){if(LIC.pro())return true;toast('💎 '+what+' — Pro tarifida. Tarif oynasini oching.');return false;}
-function hideHub(){$('#hub').hidden=true;document.body.classList.remove('hub-open');LIC.refresh();}
+function hideHub(){if(BASE.pending){baseRestore().then(ok=>{if(ok)hideHub();});return;}$('#hub').hidden=true;document.body.classList.remove('hub-open');LIC.refresh();}
 function newProjectDialog(tplId){
  let sel=tplId||'namuna';
  const body='<div class="field"><label for="npN">Loyiha nomi</label><input class="inp" type="text" id="npN" value="'+esc('Yangi spektakl')+'"></div>'+
@@ -5394,7 +5445,7 @@ function newProjectDialog(tplId){
   {click:(e,b)=>{if(b.dataset.nptpl){sel=b.dataset.nptpl;document.querySelectorAll('[data-nptpl]').forEach(x=>{x.classList.toggle('on',x.dataset.nptpl===sel);x.setAttribute('aria-pressed',x.dataset.nptpl===sel);});}}});
 }
 async function createProject(tplId,name,title,act){
- panic();projLoading=true;
+ baseDrop();panic();projLoading=true;
  try{
   show=makeShowFromTpl(tplId,title,act);bank=0;cur=-1;next=0;
   const s=JSON.stringify(show);try{localStorage.setItem('sahnaOvozi.show',s);}catch(e){}Store.put('__show',s);
@@ -5585,8 +5636,8 @@ async function boot(){
   await Promise.all(ids.map(async id=>{const b=await decode(b64ToAB(ASSETS[id]));buffers[id]=origBuffers[id]=b;done++;$('#gateMsg').textContent=done+' / '+ids.length+' ovoz tayyor';SP(1,done+' / '+ids.length+' ovoz tayyor',0.2+0.45*done/ids.length);}));
   if(dir){try{if(await TO(FS.init(dir).then(()=>'ok'),8000,'timeout')!=='ok')throw new Error('timeout');Store.mode='folder';}catch(e){Store.mode='browser';toast('Papkani o\'qib bo\'lmadi — brauzer bazasida ishlayapti');}}
   if(Store.mode==='browser'){const lg=await DB.get('__log');if(Array.isArray(lg))logRing=lg;}
-  $('#gateMsg').textContent='Baza tiklanmoqda…';SP(2,NATIVE?'Hujjatlar / Sahna Ovozi bazasi':'Ma\'lumotlar bazasi',0.72);
-  const nUser=await hydrate(await Store.all());
+  $('#gateMsg').textContent='Loyihalar ro\'yxati…';SP(2,NATIVE?'Hujjatlar / Sahna Ovozi bazasi':'Ma\'lumotlar bazasi',0.72);
+  await hydrateHead(await storeHead());BASE.pending=true;const nUser=0;
   SP(3,'Loyihalar va profil',0.86);await loadProfile();await loadSettings();asUI();
   renderStrips();applyMix();renderAll();renderVoices();renderProj();renderInstall();updateDbBadge();
   SP(4,'Sahna oynasi',1);

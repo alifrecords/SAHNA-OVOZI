@@ -3,6 +3,16 @@
 
 Spektakl paytida cue'lar (GO), SFX banklar, qatlamli atmosferalar, mikser va obraz ovozi effektlari bilan ishlash uchun dastur. Tuzilishi AZ MUS kabi: o'rnatuvchi `.exe`, ochilish oynasi (splash), Bosh sahifa va Hujjatlar ichidagi baza.
 
+## 1.28.0: ⚡ Tezkor kirish — loyiha faqat tanlanganda tiklanadi
+
+| Qayerda | Nima o'zgardi |
+|---|---|
+| Kirish | «Baza tiklanmoqda…» kutishi yo'q: ishga tushganda faqat loyiha ro'yxati va cue/bank/mikser o'qiladi, loyihalar oynasi darhol ochiladi |
+| Loyiha tanlash | Joriy (● Ochiq) loyiha bosilganda bazadan **faqat shu spektaklda ishlatilgan ovozlar** tiklanadi (jarayon oynasi bilan), pult darhol ishga tayyor; kutubxonadagi qolgan fayllar orqa fonda yuklanadi |
+| Boshqa loyiha | Boshqa spektakl tanlansa, eski bazaga umuman vaqt sarflanmaydi — to'g'ridan-to'g'ri o'sha loyiha fayli ochiladi |
+| Tezlik | Ovozlar 4 tadan parallel tayyorlanadi (loyiha ochish va tiklashda) |
+| Xavfsizlik | Loyiha hali tanlanmagan bo'lsa avtosaqlash kutadi; saqlash/ulashish barcha ovozlar tiklanguncha kutadi — fayl chala yozilmaydi |
+
 ## 1.27.4: 📱 Telefon SFX — 🔒 Qulflash / ochish qaytdi
 
 | Avval | Endi |
